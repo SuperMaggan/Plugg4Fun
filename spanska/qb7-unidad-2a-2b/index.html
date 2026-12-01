@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanskaprov – Unidad 2A–2B</title>
+<style>
+:root{--bg:#ffeaf4;--card:#fff;--ink:#3a1f33;--red:#d32f4f;--yellow:#ff8fc2;--green:#2e9d5b;--blue:#e0488c;--grey:#946f86;--line:#f6cfe2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px}
+header{background:linear-gradient(90deg,#ff4f9d,#ff9ecb,#ff4f9d);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 3px 10px rgba(224,72,140,.3)}
+header h1{margin:0;font-size:22px;flex:1;cursor:pointer;text-shadow:0 1px 3px rgba(150,20,80,.4)}
+header h1 small{display:block;font-size:13px;font-weight:500;opacity:.95}
+.nickbadge{background:#fff;color:#d6336c;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:700}
+footer{text-align:center;color:var(--grey);padding:20px;font-size:15px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;opacity:.35;animation:fly linear infinite}
+@keyframes fly{to{transform:translateY(-110vh) rotate(25deg)}}
+main,header,footer{position:relative;z-index:1}
+.fb.bad,.opt.bad,input.ans.bad{background:#ffd9d9!important;border-color:#d32f4f!important}
+header label{font-size:14px;display:flex;gap:6px;align-items:center}
+main{max-width:980px;margin:0 auto;padding:16px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;transition:.15s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--yellow)}
+.gcard .ic{font-size:34px}.gcard h3{margin:4px 0}.gcard p{margin:0;font-size:14px;color:var(--grey)}
+.best{font-size:13px;margin-top:6px;color:var(--green);font-weight:700}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.bar{height:10px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--green)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.q{font-size:26px;font-weight:700;margin:8px 0}
+.hint{color:var(--grey);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-weight:600}
+.opt:focus-visible,.opt.sel{outline:3px solid var(--blue);outline-offset:2px;background:#fff0f7}
+.opt.ok{background:#d9f5e4;border-color:var(--green)}.opt.bad{background:#fde0e3;border-color:var(--red)}
+input.ans{width:100%;font:inherit;font-size:22px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin-top:8px}
+input.ans.ok{background:#d9f5e4;border-color:var(--green)}input.ans.bad{background:#fde0e3;border-color:var(--red)}
+.chars{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.chars button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:18px}
+.fb{margin-top:12px;padding:12px;border-radius:12px;font-weight:600}
+.fb.ok{background:#d9f5e4}.fb.bad{background:#fde0e3}
+.tok{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;margin:4px;font-weight:600}
+.zone{min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:4px;margin:8px 0}
+.flip{perspective:900px;height:200px;margin:12px 0}
+.flip div{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:700;border-radius:18px;border:3px solid var(--yellow);background:#fff;padding:12px;cursor:pointer}
+.flip div.back{background:#ffe0ef;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-size:15px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc{min-height:80px;border-radius:12px;border:2px solid var(--line);background:var(--blue);color:#fff;font-size:15px;font-weight:700;padding:6px}
+.mc.open{background:#fff;color:var(--ink);border-color:var(--yellow)}.mc.done{background:#d9f5e4;color:var(--ink);border-color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}th{background:#ffdcec}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 14px}
+.nums div{border-bottom:1px solid var(--line);padding:3px 0}
+.tag{font-size:12px;background:var(--yellow);border-radius:6px;padding:1px 6px;margin-left:6px}
+.svgwrap{text-align:center}.svgwrap svg{height:260px}
+.spk{background:none;border:0;font-size:24px}
+h2{margin:6px 0}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,1fr)}.q{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="home">🌸 Spanskaprov – Unidad 2A–2B<small id="sub"></small></h1>
+  <span class="nickbadge" id="badge"></span>
+  <label><input type="checkbox" id="strict"> Kräv accenter (á, é, ñ)</label>
+</header>
+<div class="hearts" id="hearts"></div>
+<main id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+/* ---------- Hjälpfunktioner ---------- */
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NICKS=['Pellis','Capella','Pillis-pluttis','Capellito'];
+const nick=()=>pick(NICKS);
+const settings={strict:localStorage.getItem('qb7_strict')==='1'};
+function nz(s){
+  s=String(s).toLowerCase().replace(/[¿¡?!.,;:()"'\-]/g,' ').replace(/\s+/g,' ').trim().normalize('NFC');
+  if(!settings.strict) s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return s;
+}
+const nzSv=s=>String(s).toLowerCase().replace(/[?!.,;:()"']/g,' ').replace(/\s+/g,' ').trim();
+const norm=(s,lang)=>lang==='sv'?nzSv(s):nz(s);
+function speak(t){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.85;speechSynthesis.speak(u);
+}
+const best=JSON.parse(localStorage.getItem('qb7_best')||'{}');
+function saveBest(id,pct){if(pct>(best[id]||0)){best[id]=pct;localStorage.setItem('qb7_best',JSON.stringify(best))}}
+
+/* ---------- Data: kläder ---------- */
+const C=[
+ {noun:'vestido',g:'m',pl:0,sv:'en klänning',bare:'klänning',def:'klänningen'},
+ {noun:'suéter',g:'m',pl:0,sv:'en tröja',bare:'tröja',def:'tröjan'},
+ {noun:'gorro',g:'m',pl:0,sv:'en mössa',bare:'mössa',def:'mössan'},
+ {noun:'top',g:'m',pl:0,sv:'en linne',bare:'linne',def:'linnet'},
+ {noun:'pantalones',g:'m',pl:1,sv:'ett par byxor',bare:'byxor',def:'byxorna'},
+ {noun:'vaqueros',g:'m',pl:1,sv:'ett par jeans',bare:'jeans',def:'jeansen'},
+ {noun:'zapatos',g:'m',pl:1,sv:'ett par skor',bare:'skor',def:'skorna'},
+ {noun:'pantalones cortos',g:'m',pl:1,sv:'kortbyxor, shorts',bare:'kortbyxor',def:'kortbyxorna'},
+ {noun:'camisa',g:'f',pl:0,sv:'en skjorta',bare:'skjorta',def:'skjortan'},
+ {noun:'chaqueta',g:'f',pl:0,sv:'en jacka',bare:'jacka',def:'jackan'},
+ {noun:'camiseta',g:'f',pl:0,sv:'en t-shirt',bare:'t-shirt',def:'t-shirten'},
+ {noun:'falda',g:'f',pl:0,sv:'en kjol',bare:'kjol',def:'kjolen'},
+ {noun:'zapatillas',g:'f',pl:1,sv:'ett par gymnastikskor',bare:'gympaskor',def:'gympaskorna',alts:['gympaskor']},
+ {noun:'gorra',g:'f',pl:0,sv:'en keps',bare:'keps',def:'kepsen',alts:['en mössa']}
+];
+const indef=c=>c.pl?(c.g==='m'?'unos':'unas'):(c.g==='m'?'un':'una');
+const defa=c=>c.pl?(c.g==='m'?'los':'las'):(c.g==='m'?'el':'la');
+const COLORS=[['blanco','vit'],['gris','grå'],['negro','svart'],['rojo','röd'],['amarillo','gul'],['verde','grön'],['azul','blå'],['marrón','brun'],['rosa','rosa'],['violeta','lila'],['naranja','orange']];
+function adjForms(a){
+  if(/o$/.test(a)){const s=a.slice(0,-1);return{ms:a,fs:s+'a',mp:a+'s',fp:s+'as'}}
+  if(/[aeiou]$/.test(a))return{ms:a,fs:a,mp:a+'s',fp:a+'s'};
+  const pl=/ón$/.test(a)?a.slice(0,-2)+'ones':a+'es';
+  return{ms:a,fs:a,mp:pl,fp:pl};
+}
+const adjFor=(a,c)=>{const f=adjForms(a);return c.pl?(c.g==='m'?f.mp:f.fp):(c.g==='m'?f.ms:f.fs)};
+const phrase=(c,col,kind)=>`${kind==='def'?defa(c):indef(c)} ${c.noun}${col?' '+adjFor(col,c):''}`;
+
+/* ---------- Data: glosor ---------- */
+const CATS={ropa:'👕 La ropa',colores:'🎨 Los colores',socorro:'🛍️ ¡Socorro!',apariencia:'🧑 La apariencia',crimen:'🕵️ El crimen',verbos:'🏃 Verbos',preguntas:'❓ Frågeord',pequenas:'🔗 Små ord'};
+const EXTRA=['preguntas','pequenas'];
+const V=[];
+const add=(cat,es,sv,alts=[])=>V.push({cat,es,sv,alts});
+C.forEach(c=>add('ropa',`${indef(c)} ${c.noun}`,c.sv,c.alts||[]));
+COLORS.forEach(([e,s])=>add('colores',e,s));
+[['¡Socorro!','hjälp'],['el probador','provrum'],['a ver','få se'],['quizás','kanske'],['tu color favorito','din favoritfärg'],['en serio','seriöst'],['infantil','barnslig'],['no pasa nada','det gör inget'],['el perrito','hundvalpen'],['dependiente','expedit'],['buena idea','bra idé'],['la bolsa','påsen'],['el ladrón','tjuven'],['también','också'],['quiero','jag vill ha'],['quieres','du vill ha'],['me gusta','jag gillar'],['te gusta','du gillar'],['un helado','en glass']].forEach(x=>add('socorro',...x));
+[['alto/a','lång'],['bajo/a','kort'],['rubio/a','blond'],['moreno/a','mörkhårig'],['pelirrojo/a','rödhårig'],['calvo/a','flintskallig'],['el pelo liso','rakt hår'],['el pelo rizado','lockigt hår'],['el pelo corto','kort hår'],['el pelo largo','långt hår'],['el pelo castaño','brunt hår'],['el pelo rubio','blont hår'],['ojos azules','blå ögon'],['ojos verdes','gröna ögon'],['ojos marrones','bruna ögon'],['ojos negros','mörka ögon'],['gafas','glasögon'],['barba','skägg']].forEach(x=>add('apariencia',...x));
+[['el crimen','brottet'],['hombre','man'],['nuevo/a','ny'],['ropa','kläder'],['ropa nueva','nya kläder'],['yo no sé','jag vet inte'],['ahora','nu'],['más','mer'],['el dinero','pengarna'],['otro/a','andra'],['este chico','den här pojken'],['tampoco','inte heller'],['el gatito','kattungen'],['bastante','ganska'],['allí está','där är han/hon'],['describe','beskriv']].forEach(x=>add('crimen',...x));
+[['cantar','sjunga'],['escuchar','lyssna'],['estudiar','studera'],['tocar','spela (instrument)'],['tomar','ta, dricka'],['comprar','köpa'],['mirar','titta'],['necesitar','behöva'],['llevar','ha på sig, bära'],['hablar','tala, prata'],['querer','vilja, vilja ha'],['ser','vara'],['tener','ha'],['estar','vara, må, befinna sig']].forEach(x=>add('verbos',...x));
+[['¿Cómo eres?','Hur ser du ut?'],['¿Cómo es?','Hur ser han/hon ut?'],['¿Cómo?','hur'],['¿Dónde?','var'],['¿Qué?','vad'],['¿Quién?','vem'],['¿Cuántos?','hur många'],['¿Cuándo?','när'],['¿Por qué?','varför'],['¿Cuál?','vilken']].forEach(x=>add('preguntas',...x));
+[['y','och'],['o','eller'],['pero','men'],['no','nej, inte'],['sí','ja'],['muy','mycket'],['de','av, från'],['en','i, på'],['con','med'],['porque','eftersom'],['mi','min, mitt'],['tu','din, ditt']].forEach(x=>add('pequenas',...x));
+
+const stripEs=s=>s.replace(/^(un|una|unos|unas|el|la|los|las)\s+/i,'');
+const stripSv=s=>s.replace(/^(en|ett par|ett)\s+/i,'');
+function esAnswers(e){
+  const out=[e.es,stripEs(e.es)];
+  const m=e.es.match(/^(.*)o\/a$/);
+  if(m)out.push(m[1]+'o',m[1]+'a');
+  return uniq(out);
+}
+function svAnswers(e){
+  const all=[e.sv,...e.alts];
+  const out=[];
+  all.forEach(s=>{out.push(s,stripSv(s));const np=s.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();out.push(np,stripSv(np));s.split(/[,/]/).forEach(p=>{out.push(p.trim(),stripSv(p.trim()))})});
+  return uniq(out.filter(Boolean));
+}
+
+/* ---------- Siffror & alfabet ---------- */
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve','treinta'];
+const T={4:'cuarenta',5:'cincuenta',6:'sesenta',7:'setenta',8:'ochenta',9:'noventa',3:'treinta'};
+function numWord(n){
+  if(n<=30)return U[n];
+  if(n<100){const t=Math.floor(n/10),u=n%10;return T[t]+(u?' y '+U[u]:'')}
+  return n===100?'cien':'ciento uno';
+}
+const ALPHA=[['a','a'],['b','be'],['c','ce'],['d','de'],['e','e'],['f','efe'],['g','ge'],['h','hache'],['i','i'],['j','jota'],['k','ka'],['l','ele'],['m','eme'],['n','ene'],['ñ','eñe'],['o','o'],['p','pe'],['q','cu'],['r','erre'],['s','ese'],['t','te'],['u','u'],['v','uve'],['w','uve doble'],['x','equis'],['y','i griega'],['z','zeta']];
+const ALPHA_ALT={v:['ve'],w:['doble ve','doble uve'],y:['ye'],z:['zeda']};
+const letterName=l=>ALPHA.find(a=>a[0]===l)[1];
+
+/* ---------- Verb ---------- */
+const PRON=['yo','tú','él / ella','nosotros/as','vosotros/as','ellos / ellas'];
+const PRON_SV=['jag','du','han / hon','vi','ni','de'];
+const END=['o','as','a','amos','áis','an'];
+const AR=[['hablar','tala'],['llevar','ha på sig'],['necesitar','behöva'],['comprar','köpa'],['cantar','sjunga'],['escuchar','lyssna'],['estudiar','studera'],['tocar','spela'],['tomar','ta, dricka'],['mirar','titta']];
+const VERBS=AR.map(([inf,sv])=>({inf,sv,n:6,f:END.map(e=>inf.slice(0,-2)+e)}));
+VERBS.push({inf:'querer',sv:'vilja, vilja ha',n:6,f:['quiero','quieres','quiere','queremos','queréis','quieren']});
+VERBS.push({inf:'ser',sv:'vara',n:3,f:['soy','eres','es']});
+VERBS.push({inf:'tener',sv:'ha',n:3,f:['tengo','tienes','tiene']});
+VERBS.push({inf:'estar',sv:'vara, må, befinna sig',n:3,f:['estoy','estás','está']});
+
+/* ---------- Meningar ---------- */
+const SENT=[
+['Llevo una camiseta verde.','Jag har på mig en grön t-shirt.'],
+['Mi hermano lleva una gorra azul.','Min bror har på sig en blå keps.'],
+['Las chicas llevan zapatillas blancas.','Flickorna har på sig vita gympaskor.'],
+['Lleva una gorra gris.','Hen har på sig en grå mössa.'],
+['¿Llevas gafas?','Bär du glasögon?'],
+['Ana lleva gafas.','Ana har på sig glasögon.'],
+['Quiero un vestido blanco.','Jag vill ha en vit klänning.'],
+['Quiero una gorra blanca.','Jag vill ha en vit keps.'],
+['¿Quieres un top azul?','Vill du ha ett blått linne?'],
+['Elin quiere unas zapatillas negras.','Elin vill ha svarta gympaskor.'],
+['Necesito una camisa azul.','Jag behöver en blå skjorta.'],
+['¿Necesitas gafas?','Behöver du glasögon?'],
+['Erik necesita una gorra gris.','Erik behöver en grå mössa.'],
+['Me gusta el vestido.','Jag gillar klänningen.'],
+['Te gusta la camiseta.','Du gillar t-shirten.'],
+['Me gustan los vestidos.','Jag gillar klänningarna.'],
+['Te gustan las camisetas.','Du gillar t-shirtarna.'],
+['¿Te gusta el gorro azul?','Gillar du den blå mössan?'],
+['Te gusta la falda roja.','Du gillar den röda kjolen.'],
+['No me gustan las arañas.','Jag gillar inte spindlar.'],
+['La camiseta de Messi.','Messis t-shirt.'],
+['El gorro de Elin.','Elins mössa.'],
+['Soy rubia.','Jag är blond.'],
+['¿Eres alto o bajo?','Är du lång eller kort?'],
+['Mi madre es pelirroja.','Min mamma är rödhårig.'],
+['Tengo pelo rubio.','Jag har blont hår.'],
+['¿Tienes ojos verdes?','Har du gröna ögon?'],
+['Elin tiene pelo liso.','Elin har rakt hår.'],
+['Tengo el pelo largo y liso.','Jag har långt och rakt hår.'],
+['Tengo los ojos marrones.','Jag har bruna ögon.'],
+['Erik es pelirrojo.','Erik är rödhårig.'],
+['Es alto.','Han är lång.'],
+['Tiene el pelo corto y rizado.','Han har kort och lockigt hår.'],
+['Tiene los ojos verdes.','Han har gröna ögon.'],
+['Pedro es calvo.','Pedro är flintskallig.'],
+['Tomás tiene el pelo castaño.','Tomás har brunt hår.'],
+['Estoy bien.','Jag mår bra.'],
+['¿Dónde estás?','Var är du?'],
+['Juan está en el probador.','Juan är i provrummet.'],
+['Yo escucho música.','Jag lyssnar på musik.'],
+['¿Hablas español?','Pratar du spanska?'],
+['Estudiamos inglés.','Vi studerar engelska.'],
+['Tomáis un batido.','Ni dricker en smoothie.'],
+['Miran la tele.','De tittar på tv.'],
+['Soy de Suecia.','Jag kommer från Sverige.'],
+['Vivo en Estocolmo.','Jag bor i Stockholm.'],
+['Hablo sueco, inglés y español.','Jag pratar svenska, engelska och spanska.'],
+['¿Cómo eres?','Hur ser du ut?'],
+['¿Cómo es?','Hur ser han/hon ut?']
+];
+
+/* ---------- Frågegeneratorer ---------- */
+const sample=(a,n)=>shuffle(a).slice(0,n);
+function choices(correct,pool,n=4){
+  const opts=uniq([correct,...sample(pool.filter(x=>x!==correct),n-1)]);
+  return shuffle(opts);
+}
+let VCATS=new Set(Object.keys(CATS));
+const vpool=()=>V.filter(v=>VCATS.has(v.cat));
+function qVocab(mode,forced){
+  const pool=vpool().length>=4?vpool():V;
+  const e=forced||pick(pool);
+  const toSv=Math.random()<.5;
+  const type=mode==='type'||(mode==='mix'&&Math.random()<.4);
+  const meta={topic:'Glosor',key:'Glosor|'+e.es,label:`${e.es} = ${e.sv}`,cat:e.cat};
+  if(type){
+    return Object.assign(toSv
+     ?{type:'type',lang:'sv',prompt:`Vad betyder <b>${esc(e.es)}</b>?`,hint:'Svara på svenska',answers:svAnswers(e),show:e.sv,say:e.es}
+     :{type:'type',lang:'es',prompt:`Skriv på spanska: <b>${esc(e.sv)}</b>`,hint:'Svara på spanska',answers:esAnswers(e),show:e.es,say:e.es},meta);
+  }
+  const near=V.filter(x=>x!==e&&(forced?true:pool.includes(x)));
+  return Object.assign(toSv
+   ?{type:'choice',prompt:`Vad betyder <b>${esc(e.es)}</b>?`,options:choices(e.sv,near.map(x=>x.sv)),answer:e.sv,say:e.es}
+   :{type:'choice',prompt:`Hur säger man <b>${esc(e.sv)}</b> på spanska?`,options:choices(e.es,near.map(x=>x.es)),answer:e.es,say:e.es},meta);
+}
+function qNumber(lo,hi){
+  const n=lo+rnd(hi-lo+1);
+  const w=numWord(n);
+  if(Math.random()<.5)return{type:'type',lang:'es',prompt:`Skriv siffran <b>${n}</b> med bokstäver`,hint:'Tips: 31–99 skrivs med "y", t.ex. treinta y uno',answers:[w],show:w,say:w};
+  const near=uniq([n,...[1,-1,10,-10,2,-2,9,-9].map(d=>n+d).filter(x=>x>=lo&&x<=hi&&x!==n)]);
+  const opts=shuffle(uniq([n,...sample(near.filter(x=>x!==n),3)]).map(String));
+  return{type:'choice',prompt:`Vilket tal är <b>${esc(w)}</b>?`,options:opts,answer:String(n),say:w};
+}
+function qAlpha(){
+  const r=Math.random();
+  if(r<.34){
+    const [l,nm]=pick(ALPHA);
+    return{type:'choice',prompt:`Vad heter bokstaven <b>${l.toUpperCase()}</b> på spanska?`,options:choices(nm,ALPHA.map(a=>a[1])),answer:nm,say:nm};
+  }
+  if(r<.67){
+    const [l,nm]=pick(ALPHA);
+    return{type:'choice',prompt:`Vilken bokstav heter <b>${esc(nm)}</b>?`,options:choices(l.toUpperCase(),ALPHA.map(a=>a[0].toUpperCase())),answer:l.toUpperCase(),say:nm};
+  }
+  const words=uniq(V.map(v=>stripEs(v.es)).filter(w=>/^[a-z]{3,8}$/.test(w)));
+  const w=pick(words);
+  const names=w.split('').map(letterName);
+  const answers=[names.join(' ')];
+  const alt=w.split('').map(ch=>(ALPHA_ALT[ch]||[])[0]||letterName(ch)).join(' ');
+  answers.push(alt);
+  return{type:'type',lang:'es',prompt:`Stava ordet <b>${w}</b>`,hint:'Skriv bokstävernas namn med mellanslag, t.ex. "ce a ese a" för casa',answers,show:answers[0],say:w};
+}
+function qArticle(){
+  const c=pick(C);
+  const isDef=Math.random()<.5;
+  const group=isDef?['el','la','los','las']:['un','una','unos','unas'];
+  const ans=isDef?defa(c):indef(c);
+  return{type:'choice',prompt:`<b>___ ${c.noun}</b>`,hint:`${isDef?'Bestämd form':'Obestämd form'} – ${c.sv}`,options:group,answer:ans,say:`${ans} ${c.noun}`,explain:`${ans} ${c.noun} – ${c.g==='m'?'maskulinum':'femininum'}${c.pl?', plural':', singular'}`};
+}
+function qPlural(){
+  const c=pick(C.filter(x=>!x.pl&&x.noun!=='top'&&x.noun!=='suéter'));
+  const col=pick(COLORS)[0];
+  const sing=phrase(c,col,'indef');
+  const pl=`${c.g==='m'?'unos':'unas'} ${c.noun}s ${adjForms(col)[c.g==='m'?'mp':'fp']}`;
+  return{type:'type',lang:'es',prompt:`Gör plural: <b>${esc(sing)}</b>`,hint:'un → unos, una → unas, substantiv + s, adjektiv + s/es',answers:[pl],show:pl,say:pl};
+}
+function qAdjective(){
+  const r=Math.random();
+  if(r<.2){
+    const names=[['Ana','f'],['Paula','f'],['Maria','f'],['Elin','f'],['Pedro','m'],['Erik','m'],['Juan','m'],['Manolo','m']];
+    const [n,g]=pick(names);
+    const adjs=['alto','bajo','rubio','moreno','pelirrojo'];
+    const a=pick(adjs);const f=adjForms(a);const w=g==='f'?f.fs:f.ms;
+    return{type:'type',lang:'es',prompt:`<b>${n} es ___</b> (${a})`,hint:`${n} är ${g==='f'?'en tjej':'en kille'} – böj adjektivet`,answers:[w],show:`${n} es ${w}`,say:`${n} es ${w}`};
+  }
+  const c=pick(C),[col,sv]=pick(COLORS);
+  const right=adjFor(col,c);
+  const f=adjForms(col);
+  const rule=/o$/.test(col)?'-o → -a i femininum, +s i plural':/[aeiou]$/.test(col)?'Slutar på vokal: ändras inte i singular, +s i plural':'Slutar på konsonant: ändras inte i singular, +es i plural';
+  if(Math.random()<.5)return{type:'type',lang:'es',prompt:`<b>${indef(c)} ${c.noun} ___</b> (${col} = ${sv})`,hint:'Böj färgen så den passar substantivet',answers:[right],show:`${phrase(c,col,'indef')}`,say:phrase(c,col,'indef'),explain:rule};
+  const opts=shuffle(uniq([f.ms,f.fs,f.mp,f.fp]));
+  return{type:'choice',prompt:`<b>${indef(c)} ${c.noun} ___</b> (${col} = ${sv})`,hint:'Välj rätt form av färgen',options:opts,answer:right,say:phrase(c,col,'indef'),explain:rule};
+}
+function qGustar(){
+  const c=pick(C),col=Math.random()<.5?pick(COLORS)[0]:null;
+  const who=Math.random()<.5?'Me':'Te';
+  const verb=c.pl?'gustan':'gusta';
+  const sp=`${defa(c)} ${c.noun}${col?' '+adjFor(col,c):''}`;
+  const r=Math.random();
+  if(r<.4)return{type:'choice',prompt:`<b>${who} ___ ${esc(sp)}</b>`,hint:'En sak → gusta, flera saker → gustan',options:['gusta','gustan'],answer:verb,say:`${who} ${verb} ${sp}`};
+  const sv=who==='Me'?'Jag':'Du';
+  const neg=r>.8;
+  const q=!neg&&r>.65&&who==='Te';
+  const en=`${c.def}`;
+  const full=(neg?'No ':'')+(neg?who.toLowerCase():who)+` ${verb} ${sp}`;
+  const prompt=q?`Skriv: <b>Gillar du ${en}?</b>`:`Skriv: <b>${sv} gillar ${neg?'inte ':''}${en}.</b>`;
+  const ans=q?`¿Te ${verb} ${sp}?`:full+'.';
+  return{type:'type',lang:'es',prompt,hint:'Använd me/te + gusta/gustan',answers:[ans,ans.replace(/[¿.?]/g,'')],show:ans,say:full};
+}
+const NAMES=['Elin','Messi','Matilde','Manolo','Diego','Ana','Pedro','Paula','Erik','Juan','Maria'];
+function qGenitive(){
+  const c=pick(C),n=pick(NAMES);
+  const sv=`${n}s ${c.bare}`;
+  const es=`${defa(c)} ${c.noun} de ${n}`;
+  if(Math.random()<.45){
+    const wrong=[`${n} ${defa(c)} ${c.noun}`,`de ${n} ${defa(c)} ${c.noun}`,`${defa(c)} ${n} ${c.noun}`];
+    return{type:'choice',prompt:`Hur säger man <b>${esc(sv)}</b> på spanska?`,hint:'Det ägda först + de + ägaren',options:shuffle([es,...wrong]),answer:es,say:es};
+  }
+  return{type:'type',lang:'es',prompt:`Översätt: <b>${esc(sv)}</b>`,hint:'Det ägda först (med bestämd artikel) + de + ägaren',answers:[es],show:es,say:es};
+}
+function qConj(){
+  const v=pick(VERBS);
+  const p=rnd(v.n);
+  return{type:'type',lang:'es',prompt:`<b>${PRON[p]}</b> (${PRON_SV[p]}) – <b>${v.inf}</b> (${v.sv})`,hint:'Böj verbet i presens',answers:[v.f[p]],show:`${PRON[p]} ${v.f[p]}`,say:v.f[p],explain:v.f.slice(0,v.n).join(', ')};
+}
+const SUBJ=[['',0],['',1],['Elin',2],['Mi hermano',2],['Erik',2],['Nosotros',3],['Vosotros',4],['Las chicas',5],['Ellos',5]];
+function qVerbSentence(){
+  const [subj,p]=pick(SUBJ);
+  const vi=pick(['llevar','necesitar','comprar','querer']);
+  const v=VERBS.find(x=>x.inf===vi);
+  const c=pick(C),col=pick(COLORS)[0];
+  const ph=phrase(c,col,'indef');
+  const form=v.f[p];
+  const sentence=`${subj?subj+' ':''}___ ${ph}.`;
+  const opts=choices(form,v.f);
+  return{type:'choice',prompt:`<b>${esc(sentence)}</b>`,hint:`${v.inf} = ${v.sv}`,options:opts,answer:form,say:`${subj} ${form} ${ph}`,explain:`${PRON[p]}: ${form}`};
+}
+function qBuild(){
+  const [es,sv]=pick(SENT);
+  const tokens=es.split(' ');
+  return{type:'build',prompt:`Bygg meningen: <b>${esc(sv)}</b>`,tokens:shuffle(tokens),answer:es,say:es};
+}
+function qShort(){return qBuild()}
+
+/* ---------- Statistik: ämne och nyckel per fråga ---------- */
+const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function tag(fn,topic,keyFn){
+  return(...a)=>{
+    const q=fn(...a);
+    if(!q.topic){
+      q.topic=topic;
+      const ans=q.type==='choice'?q.answer:(q.show||q.answer);
+      q.key=topic+'|'+(keyFn?keyFn(q):plain(q.prompt));
+      q.label=`${plain(q.prompt)} → ${plain(ans)}`;
+    }
+    return q;
+  };
+}
+qNumber=tag(qNumber,'Siffror');
+qAlpha=tag(qAlpha,'Alfabetet');
+qArticle=tag(qArticle,'Artiklar');
+qPlural=tag(qPlural,'Artiklar');
+qAdjective=tag(qAdjective,'Adjektiv');
+qGustar=tag(qGustar,'Me gusta');
+qGenitive=tag(qGenitive,'Ägande (de)');
+qConj=tag(qConj,'Verb');
+qVerbSentence=tag(qVerbSentence,'Verb');
+qBuild=tag(qBuild,'Meningar',q=>q.answer);
+
+/* ---------- Personer ---------- */
+const HC={rubio:['rubio','rubia','#f2d16b'],pelirrojo:['pelirrojo','pelirroja','#c4501b'],moreno:['moreno','morena','#2b1b12'],castaño:['castaño','castaña','#7a4a24'],calvo:['calvo','calva','#2b1b12']};
+const EYES={azules:'#3b7dd8',verdes:'#3a9a4f',marrones:'#6b3f1d',negros:'#111'};
+const HEX={blanco:'#f4f4f4',gris:'#999',negro:'#222',rojo:'#d7263d',amarillo:'#f6d000',verde:'#2e9d5b',azul:'#2a6fdb',marrón:'#8a5a2b',rosa:'#f48fb1',violeta:'#8e44ad',naranja:'#f08a24'};
+const TOPS=['camiseta','camisa','chaqueta','suéter'];
+const BOTTOMS=['pantalones','falda','pantalones cortos'];
+const FEM=['Ana','Paula','Maria','Elin','Matilde'],MAS=['Pedro','Erik','Juan','Diego','Manolo'];
+function newPerson(){
+  const f=Math.random()<.5;
+  const hc=pick(f?['rubio','pelirrojo','moreno','castaño']:['rubio','pelirrojo','moreno','castaño','calvo']);
+  return{f,name:pick(f?FEM:MAS),tall:Math.random()<.5,hc,len:pick(['corto','largo']),type:pick(['liso','rizado']),eyes:pick(Object.keys(EYES)),gafas:Math.random()<.4,barba:!f&&Math.random()<.3,
+    top:pick(TOPS),topC:pick(COLORS)[0],bottom:pick(f?BOTTOMS:['pantalones','pantalones cortos']),bottomC:pick(COLORS)[0]};
+}
+function describe(p){
+  const a=(m,f)=>p.f?f:m;
+  const h=HC[p.hc];
+  let s=`${p.name} es ${p.tall?a('alto','alta'):a('bajo','baja')}`;
+  const out=[];
+  if(p.hc==='calvo'){s+=` y calvo.`;out.push(s)}
+  else if(p.hc==='castaño'){out.push(s+'.');out.push(`Tiene el pelo castaño, ${p.len} y ${p.type}.`)}
+  else{out.push(s+` y ${a(h[0],h[1])}.`);out.push(`Tiene el pelo ${p.len} y ${p.type}.`)}
+  out.push(`Tiene los ojos ${p.eyes}.`);
+  if(p.gafas)out.push('Tiene gafas.');
+  if(p.barba)out.push('Tiene barba.');
+  const tc=C.find(c=>c.noun===p.top),bc=C.find(c=>c.noun===p.bottom);
+  out.push(`Lleva ${phrase(tc,p.topC,'indef')} y ${phrase(bc,p.bottomC,'indef')}.`);
+  return out.join(' ');
+}
+function avatar(p){
+  const sk='#f1c9a0',hair=HC[p.hc][2],s=p.tall?1:.78;
+  const top=HEX[p.topC],bot=HEX[p.bottomC];
+  let h='';
+  if(p.hc!=='calvo'){
+    if(p.type==='liso'){
+      if(p.len==='largo')h+=`<rect x="48" y="28" width="16" height="70" rx="8" fill="${hair}"/><rect x="96" y="28" width="16" height="70" rx="8" fill="${hair}"/>`;
+      h+=`<path d="M50 44 Q50 12 80 12 Q110 12 110 44 Q96 28 80 28 Q64 28 50 44Z" fill="${hair}"/>`;
+    }else{
+      const pts=[[52,40],[56,24],[68,15],[80,12],[92,15],[104,24],[108,40]];
+      const more=p.len==='largo'?[[50,56],[50,72],[50,88],[110,56],[110,72],[110,88]]:[];
+      [...pts,...more].forEach(([x,y])=>h+=`<circle cx="${x}" cy="${y}" r="11" fill="${hair}"/>`);
+    }
+  }
+  const legs=p.bottom==='falda'
+   ?`<polygon points="52,150 108,150 120,190 40,190" fill="${bot}"/><rect x="60" y="190" width="14" height="40" fill="${sk}"/><rect x="86" y="190" width="14" height="40" fill="${sk}"/>`
+   :p.bottom==='pantalones'
+   ?`<rect x="52" y="150" width="26" height="80" fill="${bot}"/><rect x="82" y="150" width="26" height="80" fill="${bot}"/>`
+   :`<rect x="52" y="150" width="26" height="38" fill="${bot}"/><rect x="82" y="150" width="26" height="38" fill="${bot}"/><rect x="58" y="188" width="14" height="42" fill="${sk}"/><rect x="88" y="188" width="14" height="42" fill="${sk}"/>`;
+  const glasses=p.gafas?`<circle cx="70" cy="48" r="10" fill="none" stroke="#222" stroke-width="3"/><circle cx="90" cy="48" r="10" fill="none" stroke="#222" stroke-width="3"/><line x1="80" y1="48" x2="80" y2="48" stroke="#222" stroke-width="3"/>`:'';
+  const beard=p.barba?`<path d="M54 54 Q54 86 80 88 Q106 86 106 54 Q96 70 80 70 Q64 70 54 54Z" fill="${hair}"/>`:'';
+  return `<svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 235) scale(${s}) translate(-80 -235)">
+  ${p.len==='largo'&&p.hc!=='calvo'?h:''}
+  ${legs}
+  <ellipse cx="66" cy="232" rx="14" ry="6" fill="#333"/><ellipse cx="94" cy="232" rx="14" ry="6" fill="#333"/>
+  <rect x="52" y="75" width="56" height="78" rx="8" fill="${top}"/>
+  <rect x="36" y="78" width="16" height="62" rx="8" fill="${top}"/><rect x="108" y="78" width="16" height="62" rx="8" fill="${top}"/>
+  <circle cx="44" cy="146" r="8" fill="${sk}"/><circle cx="116" cy="146" r="8" fill="${sk}"/>
+  <rect x="72" y="62" width="16" height="16" fill="${sk}"/>
+  <circle cx="80" cy="45" r="28" fill="${sk}"/>
+  ${beard}
+  <circle cx="70" cy="48" r="6" fill="#fff"/><circle cx="90" cy="48" r="6" fill="#fff"/>
+  <circle cx="70" cy="48" r="4" fill="${EYES[p.eyes]}"/><circle cx="90" cy="48" r="4" fill="${EYES[p.eyes]}"/>
+  <path d="M72 62 Q80 68 88 62" stroke="#a33" stroke-width="2.5" fill="none"/>
+  ${glasses}
+  ${p.len==='largo'&&p.hc!=='calvo'?'':h}
+  </g></svg>`;
+}
+function qPerson(){
+  const p=newPerson(),right=describe(p);
+  const opts=new Set([right]);
+  let guard=0;
+  while(opts.size<4&&guard++<60){
+    const q={...p};
+    const keys=sample(['tall','hc','len','type','eyes','gafas','topC','bottomC'],1+rnd(2));
+    keys.forEach(k=>{
+      if(k==='tall')q.tall=!q.tall;
+      else if(k==='hc')q.hc=pick(Object.keys(HC).filter(x=>x!==p.hc&&(x!=='calvo'||!p.f)));
+      else if(k==='len')q.len=q.len==='corto'?'largo':'corto';
+      else if(k==='type')q.type=q.type==='liso'?'rizado':'liso';
+      else if(k==='eyes')q.eyes=pick(Object.keys(EYES).filter(x=>x!==p.eyes));
+      else if(k==='gafas')q.gafas=!q.gafas;
+      else q[k]=pick(COLORS.map(c=>c[0]).filter(x=>x!==p[k]));
+    });
+    opts.add(describe(q));
+  }
+  return{type:'choice',prompt:`Vilken beskrivning passar <b>${p.name}</b>?`,hint:'Titta på utseende, ansikte och kläder',html:`<div class="svgwrap">${avatar(p)}</div>`,options:shuffle([...opts]),answer:right,say:right};
+}
+
+qPerson=tag(qPerson,'Beskriva personer',()=>'person');
+
+/* ---------- Spel-lista ---------- */
+const GAMES=[
+ {id:'vocab-choice',icon:'🔤',name:'Glosor – flerval',desc:'Välj rätt översättning, båda håll.',make:()=>qVocab('choice'),vocab:1},
+ {id:'vocab-type',icon:'⌨️',name:'Glosor – skriv',desc:'Skriv ordet själv.',make:()=>qVocab('type'),vocab:1},
+ {id:'numbers-20-49',icon:'🔢',name:'Siffror 20–49',desc:'Skriv och känn igen talen.',make:()=>qNumber(20,49)},
+ {id:'numbers-50-101',icon:'💯',name:'Siffror 50–101',desc:'Tiotalen och cien/ciento.',make:()=>qNumber(50,101)},
+ {id:'alphabet',icon:'🔡',name:'Alfabetet',desc:'Bokstävernas namn och stava ord.',make:qAlpha},
+ {id:'articles',icon:'📌',name:'Artiklar',desc:'un/una/unos/unas och el/la/los/las.',make:()=>Math.random()<.75?qArticle():qPlural()},
+ {id:'adjectives',icon:'🎨',name:'Böj adjektiven',desc:'rojo, roja, rojos, rojas, verde, azul…',make:qAdjective},
+ {id:'gustar',icon:'❤️',name:'Me gusta / Me gustan',desc:'Tycka om en eller flera saker.',make:qGustar},
+ {id:'genitive',icon:'👑',name:'Ägande (de)',desc:'Elins mössa = el gorro de Elin.',make:qGenitive},
+ {id:'conj',icon:'🏃',name:'Böj verben',desc:'-ar-verb, querer, ser, tener, estar.',make:qConj},
+ {id:'verbsent',icon:'🧥',name:'Llevar, necesitar, querer',desc:'Fyll i rätt verbform i meningen.',make:qVerbSentence},
+ {id:'build',icon:'🧩',name:'Bygg meningen',desc:'Sätt orden i rätt ordning.',make:qBuild},
+ {id:'person',icon:'🧑‍🎨',name:'Beskriv personen',desc:'Utseende och kläder med ser/tener/llevar.',make:qPerson},
+ {id:'test',icon:'📝',name:'Provet – allt blandat',desc:'Frågor från hela provet. Välj själv hur många.',n:30,make:()=>{
+   const m=[()=>qVocab('mix'),()=>qVocab('mix'),()=>qNumber(20,101),qAlpha,qArticle,qAdjective,qGustar,qGenitive,qConj,qVerbSentence,qBuild,qPerson];
+   return pick(m)();
+ }}
+];
+
+/* ---------- Statistik ---------- */
+const STAT_KEY='qb7_stats';
+const loadStats=()=>{try{return JSON.parse(localStorage.getItem(STAT_KEY))||{items:{},topics:{},log:[]}}catch(e){return{items:{},topics:{},log:[]}}};
+let stats=loadStats();
+const saveStats=()=>localStorage.setItem(STAT_KEY,JSON.stringify(stats));
+function record(q,ok){
+  if(!q.key)return;
+  const day=new Date().toISOString().slice(0,10);
+  const t=stats.topics[q.topic]||(stats.topics[q.topic]={ok:0,bad:0});
+  const it=stats.items[q.key]||(stats.items[q.key]={topic:q.topic,label:q.label,ok:0,bad:0,streak:0});
+  it.label=q.label;
+  if(ok){t.ok++;it.ok++;it.streak++}else{t.bad++;it.bad++;it.streak=0;if(q.topic!=='Glosor')it.q=q}
+  it.last=Date.now();
+  const l=stats.log.find(x=>x.d===day)||(stats.log.push({d:day,ok:0,bad:0}),stats.log[stats.log.length-1]);
+  ok?l.ok++:l.bad++;
+  if(stats.log.length>60)stats.log=stats.log.slice(-60);
+  saveStats();
+}
+const weakItems=()=>Object.entries(stats.items).filter(([k,v])=>v.bad>0&&v.streak<2).sort((a,b)=>(b[1].bad-b[1].streak)-(a[1].bad-a[1].streak)||b[1].last-a[1].last);
+const pctOf=o=>o.ok+o.bad?Math.round(o.ok/(o.ok+o.bad)*100):null;
+function practiceWeak(){
+  const w=weakItems().slice(0,15);
+  const qs=[];
+  w.forEach(([k,v])=>{
+    if(v.topic==='Glosor'){const e=V.find(x=>x.es===k.slice(7));if(e)qs.push(qVocab(Math.random()<.5?'type':'choice',e))}
+    else if(v.q)qs.push({...v.q});
+  });
+  return shuffle(qs);
+}
+function statsPage(){
+  run=null;
+  const topics=Object.entries(stats.topics).sort((a,b)=>pctOf(a[1])-pctOf(b[1]));
+  const weak=weakItems();
+  const total=topics.reduce((s,[,t])=>({ok:s.ok+t.ok,bad:s.bad+t.bad}),{ok:0,bad:0});
+  const days=stats.log.slice(-7).reverse();
+  const weakVocab=weak.filter(([,v])=>v.topic==='Glosor'),weakOther=weak.filter(([,v])=>v.topic!=='Glosor');
+  const row=([k,v])=>`<tr><td>${esc(v.label)}</td><td>${v.bad} fel / ${v.ok} rätt</td><td>${v.streak?'🔥 '+v.streak+' rätt i rad':''}</td></tr>`;
+  app.innerHTML=`<div class="panel"><button class="btn alt" id="back">← Tillbaka</button><h2>📊 Min statistik, ${nick()}</h2>
+  ${total.ok+total.bad?`<p style="font-size:22px">Totalt: <b>${pctOf(total)}%</b> rätt (${total.ok} av ${total.ok+total.bad} frågor)</p>`:'<p>Inget spelat ännu – spela några spel så dyker statistiken upp här!</p>'}</div>
+  ${topics.length?`<div class="panel"><h2>Per område (svagast först)</h2>${topics.map(([n,t])=>`<div style="margin:8px 0"><div class="top"><b>${esc(n)}</b><span>${pctOf(t)}% · ${t.ok+t.bad} frågor</span></div><div class="bar" style="margin:4px 0"><i style="width:${pctOf(t)}%;background:${pctOf(t)>=80?'var(--green)':pctOf(t)>=60?'#f0a020':'var(--red)'}"></i></div></div>`).join('')}</div>`:''}
+  <div class="panel"><h2>🆘 Behöver mer hjälp</h2>
+  ${weak.length?`<p class="hint">Ord och uppgifter hon svarat fel på och inte klarat två gånger i rad efteråt. Försvinner från listan när hon svarar rätt två gånger i rad.</p>
+  <p><button class="btn green" id="pw">🎯 Öva på de här (${Math.min(15,weak.length)} frågor)</button> <button class="btn alt" id="cp">📋 Kopiera lista</button></p>
+  ${weakVocab.length?`<h3>Glosor (${weakVocab.length})</h3><table>${weakVocab.map(row).join('')}</table>`:''}
+  ${weakOther.length?`<h3>Grammatik, siffror m.m. (${weakOther.length})</h3><table>${weakOther.slice(0,40).map(row).join('')}</table>`:''}`:'<p>Inget att repetera just nu 🎉</p>'}</div>
+  ${days.length?`<div class="panel"><h2>Senaste dagarna</h2><table><tr><th>Datum</th><th>Rätt</th><th>Fel</th></tr>${days.map(d=>`<tr><td>${d.d}</td><td>${d.ok}</td><td>${d.bad}</td></tr>`).join('')}</table></div>`:''}
+  <div class="panel"><button class="btn red" id="reset">Nollställ statistiken</button></div>`;
+  $('#back').onclick=home;
+  if($('#pw'))$('#pw').onclick=()=>{const qs=practiceWeak();if(qs.length)start({id:'weak',icon:'🎯',name:'Öva svåra ord',n:qs.length,make:()=>{const p=practiceWeak();return p[rnd(p.length)]}})};
+  if($('#cp'))$('#cp').onclick=()=>{
+    const txt='Behöver mer hjälp:\n'+weak.map(([,v])=>`- ${v.label} (${v.bad} fel)`).join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('#cp').textContent='✅ Kopierad'}).catch(()=>{prompt('Kopiera texten:',txt)});
+  };
+  $('#reset').onclick=()=>{if(confirm('Ta bort all statistik och alla bästa resultat?')){stats={items:{},topics:{},log:[]};saveStats();localStorage.removeItem('qb7_best');for(const k in best)delete best[k];statsPage()}};
+}
+
+/* ---------- Appen ---------- */
+const app=$('#app');
+let run=null;
+function home(){
+  run=null;
+  app.innerHTML=`<div class="panel"><h2>Hej ${nick()}! 💖</h2><p>Provet gäller <b>Unidad 2A–2B</b> (kläder, färger, alfabetet, siffror 20–101, adjektiv, me gusta, querer, utseende, -ar-verb, llevar, necesitar och genitiv). Läs först under <b>Läs &amp; lär</b>, träna sedan med spelen och avsluta med <b>Provet</b>.</p>
+  <button class="btn green" id="goStudy">📖 Läs &amp; lär</button> <button class="btn" id="goFlash">🃏 Vändkort</button> <button class="btn" id="goMem">🧠 Memory</button> <button class="btn" id="goMar">♾️ Ordmaraton</button> <button class="btn" id="goStats">📊 Min statistik${weakItems().length?` (${weakItems().length} att öva)`:''}</button></div>
+  <div class="grid">${GAMES.map(g=>`<button class="gcard" data-g="${g.id}"><div class="ic">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p>${best[g.id]?`<div class="best">Bäst: ${best[g.id]}%</div>`:''}</button>`).join('')}</div>`;
+  $('#goStudy').onclick=study;$('#goFlash').onclick=flash;$('#goMem').onclick=memory;$('#goMar').onclick=marathon;$('#goStats').onclick=statsPage;
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>intro(GAMES.find(g=>g.id===b.dataset.g)));
+}
+function catChips(){
+  return `<div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip ${VCATS.has(k)?'on':''}" data-c="${k}">${v}${EXTRA.includes(k)?'<span class="tag">tillägg</span>':''}</button>`).join('')}</div><p class="hint">"Tillägg" = vanliga frågeord/småord som provet nämner men som inte fanns i glosdokumenten.</p>`;
+}
+function bindChips(after){
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.c;
+    if(VCATS.has(k)){if(VCATS.size>1)VCATS.delete(k)}else VCATS.add(k);
+    b.classList.toggle('on',VCATS.has(k));
+    if(after)after();
+  });
+}
+function intro(g){
+  const opts=[5,10,15,20,30,50];
+  const cur=g.n||+localStorage.getItem('qb7_n')||10;
+  app.innerHTML=`<div class="panel"><h2>${g.icon} ${g.name}</h2><p>${g.desc}</p>${g.vocab?'<p>Välj vilka ord du vill träna:</p>'+catChips():''}
+  <p>Hur många frågor vill du ha?</p><div class="chips" id="nchips">${opts.map(n=>`<button class="chip ${n===cur?'on':''}" data-n="${n}">${n}</button>`).join('')}<input class="ans" id="ncustom" type="number" min="1" max="200" placeholder="eget antal" style="width:130px;margin:0;font-size:16px;padding:5px 10px"></div>
+  <button class="btn green" id="go"></button> <button class="btn alt" id="back">Tillbaka</button></div>`;
+  let n=cur;
+  const label=()=>$('#go').textContent=`Starta (${n} frågor)`;
+  label();
+  if(g.vocab)bindChips();
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;$('#ncustom').value='';app.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b));label()});
+  $('#ncustom').oninput=e=>{
+    const v=Math.max(1,Math.min(200,parseInt(e.target.value)||0));
+    if(!v)return;
+    n=v;app.querySelectorAll('[data-n]').forEach(x=>x.classList.remove('on'));label();
+  };
+  $('#go').onclick=()=>{localStorage.setItem('qb7_n',n);start({...g,n})};
+  $('#back').onclick=home;
+}
+function start(g,fixed){
+  const n=g.n||+localStorage.getItem('qb7_n')||10;
+  let qs=fixed;
+  if(!qs){
+    qs=[];const seen=new Set();let tries=0;
+    while(qs.length<n&&tries++<300){const q=g.make();const k=q.prompt+(q.html||'');if(!seen.has(k)){seen.add(k);qs.push(q)}}
+  }
+  run={g,qs,i:0,score:0,wrong:[],done:false};
+  showQ();
+}
+function chars(){return `<div class="chars">${['á','é','í','ó','ú','ñ','¿','¡'].map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>`}
+function showQ(){
+  const q=run.qs[run.i];
+  run.done=false;
+  const speak_=q.say?`<button class="spk" id="spk" title="Lyssna">🔊</button>`:'';
+  let body='';
+  if(q.type==='choice')body=`<div class="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="hint" style="margin-top:6px">Tips: använd piltangenterna ↑ ↓ ← → och Enter, eller tryck 1–${q.options.length}.</div>`;
+  else if(q.type==='type')body=`${chars()}<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv här…"><div style="margin-top:10px"><button class="btn" id="check" disabled>Kolla</button> <span class="hint" id="need">Skriv ett svar för att kunna gå vidare</span></div>`;
+  else body=`<div class="zone" id="zone"></div><div id="bank">${q.tokens.map((t,i)=>`<button class="tok" data-t="${i}">${esc(t)}</button>`).join('')}</div><div style="margin-top:10px"><button class="btn" id="check" disabled>Kolla</button> <span class="hint" id="need">Tryck på orden för att bygga meningen</span></div>`;
+  app.innerHTML=`<div class="panel"><div class="top"><span>${run.g.icon} ${run.g.name}</span><span>Fråga ${run.i+1}/${run.qs.length} · ✅ ${run.score}</span></div>
+  <div class="bar"><i style="width:${run.i/run.qs.length*100}%"></i></div>
+  ${q.html||''}<div class="q">${q.prompt} ${speak_}</div>${q.hint?`<div class="hint">${esc(q.hint)}</div>`:''}${body}<div id="fb"></div><div id="nx" style="margin-top:12px"></div></div>`;
+  if($('#spk'))$('#spk').onclick=()=>speak(q.say);
+  if(q.type==='choice'){
+    const btns=[...app.querySelectorAll('.opt')];
+    btns[0].focus();
+    btns.forEach(b=>b.onclick=()=>{
+    if(run.done)return;
+    const val=q.options[+b.dataset.i];
+    app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.options[+x.dataset.i]===q.answer)x.classList.add('ok')});
+    if(val!==q.answer)b.classList.add('bad');
+    finish(val===q.answer,q.answer,q,val);
+  });
+  }
+  if(q.type==='type'){
+    const inp=$('#ans');inp.focus();
+    const sync=()=>{const has=inp.value.trim().length>0;$('#check').disabled=!has;$('#need').style.visibility=has?'hidden':'visible'};
+    inp.oninput=sync;
+    app.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{inp.value+=b.dataset.ch;inp.focus();sync()});
+    $('#check').onclick=()=>{
+      if(run.done||!inp.value.trim())return;
+      const ok=q.answers.some(a=>norm(a,q.lang)===norm(inp.value,q.lang));
+      inp.classList.add(ok?'ok':'bad');inp.disabled=true;
+      finish(ok,q.show,q,inp.value);
+    };
+  }
+  if(q.type==='build'){
+    const picked=[];
+    const draw=()=>{
+      $('#check').disabled=run.done||picked.length===0;$('#need').style.visibility=picked.length?'hidden':'visible';
+      $('#zone').innerHTML=picked.map((i,k)=>`<button class="tok" data-p="${k}">${esc(q.tokens[i])}</button>`).join('');
+      $('#bank').querySelectorAll('.tok').forEach(b=>b.style.display=picked.includes(+b.dataset.t)?'none':'');
+      $('#zone').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(run.done)return;picked.splice(+b.dataset.p,1);draw()});
+    };
+    $('#bank').querySelectorAll('.tok').forEach(b=>b.onclick=()=>{if(run.done)return;picked.push(+b.dataset.t);draw()});
+    $('#check').onclick=()=>{
+      if(run.done||!picked.length)return;
+      const ans=picked.map(i=>q.tokens[i]).join(' ');
+      finish(nz(ans)===nz(q.answer),q.answer,q,ans);
+    };
+  }
+}
+function finish(ok,show,q,given){
+  run.done=true;
+  if(ok)run.score++;else run.wrong.push(q);
+  record(q,ok);
+  const ex=q.explain?`<div class="hint" style="margin-top:6px">${esc(q.explain)}</div>`:'';
+  let bad='';
+  if(!ok){
+    const plainPrompt=plain(q.prompt);
+    const full=q.type!=='build'&&plainPrompt.includes('___')?plainPrompt.replace(/\s*\([^)]*\)\s*$/,'').replace('___',show):'';
+    bad=`<div>❌ ${Math.random()<.5?'Nästan, '+nick()+'! ':'Inte riktigt. '}</div>`
+      +(given&&String(given).trim()?`<div class="hint">Du svarade: <s>${esc(given)}</s></div>`:'')
+      +`<div style="font-size:24px;margin-top:6px">✅ Rätt svar: <b>${esc(show)}</b></div>`
+      +(full?`<div style="margin-top:4px">Hela meningen: <b>${esc(full)}</b></div>`:'');
+  }
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?pick(['🎉 Rätt!','🎉 Bra, '+nick()+'!','💖 Precis, '+nick()+'!','🌸 Snyggt, '+nick()+'!']):bad}${ex}</div>`;
+  if($('#check'))$('#check').disabled=true;
+  if(q.say)speak(q.say);
+  const last=run.i===run.qs.length-1;
+  $('#nx').innerHTML=`<button class="btn green" id="next">${last?'Se resultat':'Nästa →'}</button>`;
+  $('#next').focus();
+  $('#next').onclick=()=>{if(last)result();else{run.i++;showQ()}};
+}
+function result(){
+  const pct=Math.round(run.score/run.qs.length*100);
+  saveBest(run.g.id,pct);
+  const n=nick();
+  const msg=pct>=90?`🏆 Fantastiskt, ${n}!`:pct>=70?`👍 Bra jobbat, ${n}!`:pct>=50?`🙂 På gång, ${n} – öva lite till!`:`💪 Fortsätt öva, ${n}, det går bra!`;
+  app.innerHTML=`<div class="panel"><h2>${msg}</h2><p style="font-size:24px">${run.score} av ${run.qs.length} rätt (${pct}%)</p>
+  ${run.wrong.length?`<h3>Att repetera</h3><table>${run.wrong.map(q=>`<tr><td>${q.prompt}</td><td><b>${esc(q.type==='choice'?q.answer:q.type==='type'?q.show:q.answer)}</b></td></tr>`).join('')}</table>`:''}
+  <p>${run.wrong.length?'<button class="btn red" id="rw">Öva på de felsvarade</button> ':''}<button class="btn green" id="again">Spela igen</button> <button class="btn alt" id="menu">Meny</button></p></div>`;
+  const g=run.g,w=run.wrong;
+  if($('#rw'))$('#rw').onclick=()=>start({...g,id:g.id+'-retry'},w.map(q=>({...q})));
+  $('#again').onclick=()=>start(g);$('#menu').onclick=home;
+}
+document.addEventListener('keydown',e=>{
+  if(!run)return;
+  if(!run.done&&/^(Arrow(Up|Down|Left|Right)|[1-9])$/.test(e.key)){
+    const btns=[...app.querySelectorAll('.opt')];
+    if(btns.length&&!e.target.matches('input')){
+      e.preventDefault();
+      const cur=btns.indexOf(document.activeElement);
+      if(/^[1-9]$/.test(e.key)){const b=btns[+e.key-1];if(b){b.focus();b.click()}return}
+      const step=(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:1;
+      const next=cur<0?(step>0?0:btns.length-1):(cur+step+btns.length)%btns.length;
+      btns[next].focus();
+      return;
+    }
+  }
+  if(e.key!=='Enter')return;
+  const nx=$('#next');
+  if(nx){nx.click();return}
+  const ck=$('#check');
+  if(ck&&!ck.disabled)ck.click();
+});
+
+/* ---------- Ordmaraton ---------- */
+function lev(a,b){
+  const m=a.length,n=b.length;
+  if(!m)return n;if(!n)return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+  return p[n];
+}
+const fz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿¡?!.,;:()"'\-\/]/g,' ').replace(/\s+/g,' ').trim();
+const LEAD=/^(att|en|ett|ett par|el|la|los|las|un|una|unos|unas)\s+/;
+const nm=s=>{let x=fz(s);for(let i=0;i<2;i++)x=x.replace(LEAD,'');return x};
+const toks=s=>nm(s).split(' ').filter(Boolean);
+const tolFor=a=>a.length<=3?0:a.length<=7?1:2;
+const tokClose=(a,b)=>a===b||(a.length>3&&b.length>3&&lev(a,b)<=1);
+function similar(x,a){
+  if(x===a)return'exact';
+  const sx=[...toks(x)].sort().join(' '),sa=[...toks(a)].sort().join(' ');
+  if(sx===sa)return'exact';
+  if(lev(x,a)<=tolFor(a))return'close';
+  if(x.length>=4&&a.length>=4&&(x.startsWith(a)||a.startsWith(x))&&Math.abs(x.length-a.length)<=3)return'close';
+  const tx=toks(x),ta=toks(a);
+  if(tx.length>=2&&ta.length>=2){
+    const hit=ta.filter(t=>tx.some(u=>tokClose(t,u))).length;
+    if(hit/Math.max(tx.length,ta.length)>=.6&&hit>=2)return'close';
+  }
+  return null;
+}
+function grade(inp,answers,lang,e){
+  const x=nm(inp);
+  if(!x)return'wrong';
+  const as=uniq(answers.map(nm).filter(Boolean));
+  let best=null;
+  for(const a of as){
+    const r=similar(x,a);
+    if(r==='exact')return'exact';
+    if(r)best='close';
+  }
+  if(!best)return'wrong';
+  const other=V.some(o=>o!==e&&(lang==='sv'?svAnswers(o):esAnswers(o)).map(nm).includes(x));
+  return other?'wrong':'close';
+}
+function marathon(){
+  run=null;
+  let dir=localStorage.getItem('qb7_dir')||'mix';
+  app.innerHTML=`<div class="panel"><h2>♾️ Ordmaraton</h2><p>Ett ord i taget, så länge du vill – tills du trycker <b>Stopp</b>. Du behöver inte stava exakt rätt: accenter, å/ä/ö och små stavfel går bra.</p>
+  <p>Välj ord:</p>${catChips()}
+  <p>Riktning:</p><div class="chips">${[['mix','🔀 Blandat'],['es','🇪🇸→🇸🇪 Spanska till svenska'],['sv','🇸🇪→🇪🇸 Svenska till spanska']].map(([k,t])=>`<button class="chip ${k===dir?'on':''}" data-d="${k}">${t}</button>`).join('')}</div>
+  <button class="btn green" id="go">Starta</button> <button class="btn alt" id="back">Tillbaka</button></div>`;
+  bindChips();
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{dir=b.dataset.d;app.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#back').onclick=home;
+  $('#go').onclick=()=>{localStorage.setItem('qb7_dir',dir);marathonRun(dir)};
+}
+function marathonRun(dir){
+  const pool=vpool().length?vpool():V;
+  const S={deck:[],n:0,ok:0,close:0,bad:0,missed:new Map()};
+  const nextWord=()=>{if(!S.deck.length)S.deck=shuffle(pool);return S.deck.shift()};
+  const stop=()=>{
+    const pct=S.n?Math.round((S.ok+S.close)/S.n*100):0;
+    const miss=[...S.missed.values()];
+    app.innerHTML=`<div class="panel"><h2>⏹ Bra jobbat, ${nick()}!</h2><p style="font-size:22px">${S.n} ord · ✅ ${S.ok} rätt · 👍 ${S.close} nästan rätt · ❌ ${S.bad} fel (${pct}% godkända)</p>
+    ${miss.length?`<h3>Orden att repetera</h3><table>${miss.map(e=>`<tr><td><b>${esc(e.es)}</b></td><td>${esc(e.sv)}</td></tr>`).join('')}</table>`:S.n?'<p>Inga missade ord 🎉</p>':''}
+    <p><button class="btn green" id="again">Fortsätt öva</button> <button class="btn alt" id="menu">Meny</button> <button class="btn alt" id="st">📊 Min statistik</button></p></div>`;
+    $('#again').onclick=marathon;$('#menu').onclick=home;$('#st').onclick=statsPage;
+  };
+  const ask=()=>{
+    const e=nextWord();
+    const d=dir==='mix'?pick(['es','sv']):dir;
+    const shown=d==='es'?e.es:e.sv,target=d==='es'?e.sv:e.es,ansLang=d==='es'?'sv':'es';
+    const answers=d==='es'?svAnswers(e):esAnswers(e);
+    let done=false;
+    app.innerHTML=`<div class="panel"><div class="top"><span>♾️ Ordmaraton · ${S.n} ord · ✅ ${S.ok+S.close} · ❌ ${S.bad}</span><button class="btn red" id="stop">⏹ Stopp</button></div>
+    <div class="q">${esc(shown)} <button class="spk" id="spk" title="Lyssna">🔊</button></div>
+    <div class="hint">${d==='es'?'Vad betyder det på svenska?':'Skriv det på spanska'}</div>
+    ${d==='sv'?chars():''}<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv här…">
+    <div style="margin-top:10px"><button class="btn" id="check" disabled>Kolla</button> <button class="btn alt" id="skip">Jag vet inte</button></div>
+    <div id="fb"></div><div id="nx" style="margin-top:12px"></div></div>`;
+    const inp=$('#ans');inp.focus();
+    $('#stop').onclick=stop;
+    $('#spk').onclick=()=>speak(e.es);
+    if(d==='es')speak(e.es);
+    const sync=()=>{$('#check').disabled=!inp.value.trim()};
+    inp.oninput=sync;
+    app.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{inp.value+=b.dataset.ch;inp.focus();sync()});
+    const finishWord=(res,given)=>{
+      if(done)return;done=true;
+      S.n++;
+      const ok=res!=='wrong';
+      if(res==='exact')S.ok++;else if(res==='close')S.close++;else{S.bad++;S.missed.set(e.es,e);S.deck.splice(Math.min(4,S.deck.length),0,e)}
+      record({topic:'Glosor',key:'Glosor|'+e.es,label:`${e.es} = ${e.sv}`},ok);
+      inp.disabled=true;$('#check').disabled=true;$('#skip').disabled=true;
+      const full=`<div style="margin-top:6px">Hela svaret: <b>${esc(target)}</b></div>`;
+      const msg=res==='exact'?pick(['🎉 Rätt!','💖 Precis, '+nick()+'!','🌸 Snyggt, '+nick()+'!'])+(nm(given)!==nm(target)?full:'')
+        :res==='close'?`👍 Nästan rätt!${full}`
+        :`<div>❌ ${given&&given.trim()?'Du svarade: <s>'+esc(given)+'</s>':'Det var svårt!'}</div><div style="font-size:24px;margin-top:6px">✅ Rätt svar: <b>${esc(target)}</b></div>`;
+      $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${msg}</div>`;
+      speak(e.es);
+      $('#nx').innerHTML=`<button class="btn green" id="next">Nästa ord →</button>`;
+      $('#next').focus();$('#next').onclick=ask;
+    };
+    $('#check').onclick=()=>{if(inp.value.trim())finishWord(grade(inp.value,answers,ansLang,e),inp.value)};
+    $('#skip').onclick=()=>finishWord('wrong','');
+    inp.onkeydown=ev=>{if(ev.key==='Enter'&&inp.value.trim())finishWord(grade(inp.value,answers,ansLang,e),inp.value)};
+  };
+  ask();
+}
+
+/* ---------- Vändkort ---------- */
+function flash(){
+  app.innerHTML=`<div class="panel"><h2>🃏 Vändkort</h2>${catChips()}<p><label><input type="checkbox" id="rev"> Visa svenska först</label></p><button class="btn green" id="go">Starta</button> <button class="btn alt" id="back">Tillbaka</button></div>`;
+  bindChips();
+  $('#back').onclick=home;
+  $('#go').onclick=()=>{
+    const rev=$('#rev').checked;
+    let deck=shuffle(vpool()),known=0,total=deck.length,front=true;
+    const draw=()=>{
+      if(!deck.length){app.innerHTML=`<div class="panel"><h2>🎉 Klart, ${nick()}!</h2><p>Du gick igenom alla ${total} kort.</p><button class="btn green" id="again">Igen</button> <button class="btn alt" id="menu">Meny</button></div>`;$('#again').onclick=flash;$('#menu').onclick=home;return}
+      const c=deck[0];
+      const a=rev?c.sv:c.es,b=rev?c.es:c.sv;
+      app.innerHTML=`<div class="panel"><div class="top"><span>🃏 Vändkort</span><span>Kvar: ${deck.length} · Kunde: ${known}/${total}</span></div>
+      <div class="flip" id="card"><div class="${front?'':'back'}">${esc(front?a:b)}</div></div>
+      <p class="hint" style="text-align:center">Klicka på kortet för att vända. <button class="spk" id="spk">🔊</button></p>
+      <div style="text-align:center"><button class="btn red" id="no">Kunde inte</button> <button class="btn green" id="yes">Kunde!</button></div></div>`;
+      $('#card').onclick=()=>{front=!front;draw()};
+      $('#spk').onclick=()=>speak(c.es);
+      $('#yes').onclick=()=>{record({topic:'Glosor',key:'Glosor|'+c.es,label:`${c.es} = ${c.sv}`},true);deck.shift();known++;front=true;draw()};
+      $('#no').onclick=()=>{record({topic:'Glosor',key:'Glosor|'+c.es,label:`${c.es} = ${c.sv}`},false);deck.push(deck.shift());front=true;draw()};
+    };
+    draw();
+  };
+}
+
+/* ---------- Memory ---------- */
+function memory(){
+  app.innerHTML=`<div class="panel"><h2>🧠 Memory</h2><p>Para ihop spanska ord med svenska.</p>${catChips()}<button class="btn green" id="go">Starta</button> <button class="btn alt" id="back">Tillbaka</button></div>`;
+  bindChips();$('#back').onclick=home;
+  $('#go').onclick=()=>{
+    const words=sample(vpool(),Math.min(8,vpool().length));
+    const cards=shuffle(words.flatMap((w,i)=>[{id:i,t:w.es,l:'es',s:w.es},{id:i,t:w.sv.split(/[,/]/)[0],l:'sv',s:w.es}]));
+    let open=[],found=0,tries=0,lock=false;
+    const draw=()=>{
+      app.innerHTML=`<div class="panel"><div class="top"><span>🧠 Memory</span><span>Försök: ${tries} · Par: ${found}/${words.length}</span></div>
+      <div class="mem">${cards.map((c,i)=>`<button class="mc ${c.done?'done':open.includes(i)?'open':''}" data-i="${i}">${c.done||open.includes(i)?esc(c.t):'?'}</button>`).join('')}</div>
+      <p><button class="btn alt" id="back2">Avsluta</button></p></div>`;
+      $('#back2').onclick=home;
+      app.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;
+        if(lock||cards[i].done||open.includes(i))return;
+        open.push(i);
+        if(cards[i].l==='es')speak(cards[i].s);
+        if(open.length===2){
+          tries++;
+          const [a,c]=open;
+          if(cards[a].id===cards[c].id){cards[a].done=cards[c].done=true;found++;open=[];draw();
+            if(found===words.length)setTimeout(()=>{app.innerHTML=`<div class="panel"><h2>🎉 Alla par hittade, ${nick()}!</h2><p>Det tog ${tries} försök.</p><button class="btn green" id="again">Igen</button> <button class="btn alt" id="menu">Meny</button></div>`;$('#again').onclick=memory;$('#menu').onclick=home},500);
+          }else{lock=true;draw();setTimeout(()=>{open=[];lock=false;draw()},900)}
+        }else draw();
+      });
+    };
+    draw();
+  };
+}
+
+/* ---------- Läs & lär ---------- */
+function study(){
+  const tbl=cat=>`<table>${V.filter(v=>v.cat===cat).map(v=>`<tr><td><b>${esc(v.es)}</b></td><td>${esc(v.sv)}</td></tr>`).join('')}</table>`;
+  const conj=v=>`<tr><td><b>${v.inf}</b> (${v.sv})</td>${v.f.slice(0,v.n).map(x=>`<td>${x}</td>`).join('')}${v.n<6?'<td colspan="3"></td>':''}</tr>`;
+  const nums=(a,b)=>`<div class="nums">${Array.from({length:b-a+1},(_,i)=>a+i).map(n=>`<div><b>${n}</b> – ${numWord(n)}</div>`).join('')}</div>`;
+  app.innerHTML=`<div class="panel"><button class="btn alt" id="back">← Tillbaka</button><h2>📖 Läs &amp; lär – Unidad 2A–2B, ${nick()}</h2>
+  <p class="hint">Allt här kommer från minnesanteckningarna och glosdokumenten. Frågeord och små ord är tillägg.</p></div>
+  ${Object.entries(CATS).map(([k,v])=>`<div class="panel"><h2>${v}${EXTRA.includes(k)?'<span class="tag">tillägg</span>':''}</h2>${tbl(k)}</div>`).join('')}
+  <div class="panel"><h2>🎨 Färger som adjektiv</h2><table><tr><th>m sg</th><th>f sg</th><th>m pl</th><th>f pl</th></tr>${COLORS.map(([c])=>{const f=adjForms(c);return `<tr><td>${f.ms}</td><td>${f.fs}</td><td>${f.mp}</td><td>${f.fp}</td></tr>`}).join('')}</table>
+  <p><b>Regler:</b> adjektivet står efter substantivet · -o blir -a i femininum · slutar adjektivet på -e eller konsonant ändras det inte i singular · vokal + <b>s</b> i plural, konsonant + <b>es</b> i plural.</p></div>
+  <div class="panel"><h2>📌 Artiklar</h2><table><tr><th></th><th>m sg</th><th>f sg</th><th>m pl</th><th>f pl</th></tr><tr><td>Obestämd</td><td>un</td><td>una</td><td>unos</td><td>unas</td></tr><tr><td>Bestämd</td><td>el</td><td>la</td><td>los</td><td>las</td></tr></table></div>
+  <div class="panel"><h2>❤️ Me gusta / Te gusta</h2><p><b>Me gusta el vestido</b> (en sak) – <b>Me gustan los vestidos</b> (flera) · <b>Te gusta</b> / <b>Te gustan</b> · <b>No me gusta…</b> = jag gillar inte · <b>Le gusta…</b> = han/hon gillar.</p>
+  <p><b>Querer:</b> quiero, quieres, quiere. <i>Quiero un vestido blanco.</i> <i>¿Quieres un top azul?</i></p></div>
+  <div class="panel"><h2>👑 Ägande (genitiv)</h2><p>Det ägda först med bestämd artikel + <b>de</b> + ägaren: <i>la camisa de Diego</i> = Diegos skjorta · <i>el gorro de Elin</i> · <i>la camiseta de Messi</i> · <i>los zapatos de Matilde</i> · <i>las zapatillas de Manolo</i>.</p></div>
+  <div class="panel"><h2>🏃 Verb i presens</h2><table><tr><th>Verb</th>${PRON.map(p=>`<th>${p}</th>`).join('')}</tr>${VERBS.map(conj).join('')}</table>
+  <p>-ar-verb: ändelserna <b>-o, -as, -a, -amos, -áis, -an</b>. <b>Ser</b> = utseende, ursprung · <b>tener</b> = ha, ålder, hår/ögon · <b>estar</b> = mår, befinner sig · <b>llevar</b> = kläder · <b>necesitar</b> = behöva.</p></div>
+  <div class="panel"><h2>🧑 Beskriva sig själv och andra</h2>
+  <p><b>Jag:</b> Me llamo… · Tengo … años. · Soy de Suecia. · Vivo en Estocolmo. · Hablo sueco, inglés y español. · Soy moreno/a y bajo/a. · Tengo el pelo largo y rizado. · Tengo los ojos marrones. · Tengo/Llevo gafas/barba. · Llevo un suéter verde, unos pantalones negros y zapatillas blancas. · Me gusta la moda. · No me gustan las arañas.</p>
+  <p><b>Någon annan:</b> Se llama John Guidetti. · Tiene treinta y tres años. · Es de Suecia. · Vive en Estocolmo. · Habla sueco e inglés. · Es rubio y alto. · Tiene el pelo corto y liso. · Tiene los ojos azules. · Lleva una camiseta negra, unos pantalones cortos blancos y unas zapatillas amarillas. · Le gusta el fútbol. · No le gusta cantar.</p></div>
+  <div class="panel"><h2>🔢 Siffror 20–49</h2>${nums(20,49)}</div>
+  <div class="panel"><h2>🔢 Siffror 50–101</h2>${nums(50,101)}<p class="hint">Tiotalen: treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa. Från 31 skrivs "y" emellan (treinta y uno).</p></div>
+  <div class="panel"><h2>🔡 Alfabetet</h2><div class="nums">${ALPHA.map(([l,n])=>`<div><b>${l.toUpperCase()}${l}</b> – ${n}</div>`).join('')}</div></div>`;
+  $('#back').onclick=home;
+}
+
+/* ---------- Start ---------- */
+$('#strict').checked=settings.strict;
+$('#strict').onchange=e=>{settings.strict=e.target.checked;localStorage.setItem('qb7_strict',settings.strict?'1':'0')};
+$('#home').onclick=home;
+const SUBS=['Pellis tränar spanska','Capella kan det här','Pillis-pluttis är på gång','Capellito klarar provet'];
+$('#sub').textContent=pick(SUBS);
+$('#badge').textContent='💗 '+nick();
+$('#foot').textContent='🌸 '+NICKS.join(' · ')+' – du fixar provet! 🌸';
+$('#hearts').innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${rnd(100)}%;font-size:${16+rnd(22)}px;animation-duration:${10+rnd(14)}s;animation-delay:-${rnd(20)}s">${pick(['💗','🌸','💖','🌷','✨'])}</span>`).join('');
+window.__QB={GAMES,numWord,adjForms,V,esAnswers,svAnswers,describe,qPerson};
+home();
+</script>
+</body>
+</html>
