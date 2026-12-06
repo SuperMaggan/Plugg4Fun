@@ -12,6 +12,7 @@ header{background:linear-gradient(100deg,#2878b8,#64a8d7);color:white;padding:14
 header h1{font-size:22px;margin:0;flex:1}
 header a{color:white}
 main{max-width:900px;margin:18px auto;padding:0 14px}
+main:has(.spacepanel){max-width:1500px}
 .panel,.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 button{font:inherit;cursor:pointer}
@@ -35,19 +36,60 @@ button{font:inherit;cursor:pointer}
 .opt.ok{background:#dff4e7;border-color:var(--green)}.opt.bad{background:#ffe0e4;border-color:var(--red)}
 .feedback{margin-top:12px;padding:12px;border-radius:11px;font-weight:600}
 .feedback.ok{background:#dff4e7}.feedback.bad{background:#ffe0e4}
+.roomcode{font-size:30px;font-weight:800;letter-spacing:.14em;color:var(--blue);overflow-wrap:anywhere}
+.playerlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;list-style:none;padding:0}
+.playerlist li{background:#f6fbff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.playerlist .answered{color:var(--green);font-weight:700}
+.error{color:var(--red);font-weight:650}
+.wallet{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 12px;background:#fff2c2;color:#684b00;font-weight:750}
+.shopitem{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.homeitem{font-size:30px}
+.spacegame{overflow:hidden;background:linear-gradient(#07152f,#102d51 70%,#1d4560);border:2px solid #26486c;border-radius:16px;color:#fff;position:relative}
+.spacegame .spacehud{position:relative;z-index:2;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#07152fcc}
+.spacegame .scene{height:min(68vh,720px);min-height:520px;position:relative;overflow:hidden;background:radial-gradient(1px 1px at 9% 23%,#fff 98%,transparent),radial-gradient(2px 2px at 78% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 42% 34%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 48%,#fff 98%,transparent),radial-gradient(2px 2px at 19% 61%,#fff 98%,transparent),linear-gradient(#09152f,#14395b)}
+.spacegame .moon{position:absolute;right:9%;top:24px;width:42px;height:42px;border-radius:50%;background:#c9e8ff;box-shadow:0 0 25px #9bd7ff}
+.spacegame .asteroid-path{position:absolute;z-index:3;top:var(--start-y,14px);left:var(--start-x,50%);width:min(120px,34%);transform:translateX(-50%);animation:asteroid-flight var(--flight-time) linear forwards}
+.spacegame .asteroid-path.shot{animation-play-state:paused}
+.spacegame .asteroid{width:100%;aspect-ratio:1;min-height:0;padding:14px;display:grid;place-items:center;text-align:center;border-radius:50%;border:3px solid #c58a60;background:radial-gradient(circle at 30% 28%,#cb9872 0 6%,transparent 7%),radial-gradient(circle at 70% 65%,#704a42 0 8%,transparent 9%),linear-gradient(145deg,#9d705e,#574746);color:#fff;font-size:17px;font-weight:800;text-shadow:0 2px 3px #241c24;box-shadow:inset -6px -6px 0 #392e35,0 0 13px #f4a16a}
+.spacegame .asteroid.explode{animation:asteroid-explode .38s ease-out forwards}
+.spacegame .town{position:absolute;z-index:1;bottom:0;left:0;right:0;height:74px;display:flex;align-items:end;justify-content:center;gap:clamp(4px,2vw,20px);padding-bottom:8px;background:linear-gradient(transparent 0 28%,#132f3d 29%);font-size:clamp(24px,6vw,42px)}
+.spacegame .town-home{position:relative;display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.spacegame .resident{font-size:.35em;position:absolute;bottom:-2px;right:-5px}
+.spacegame .town-clue{position:absolute;z-index:5;bottom:82px;left:50%;max-width:90%;transform:translateX(-50%);padding:7px 12px;border:2px solid #d5faff;border-radius:14px;background:#fff;color:#12324a;text-align:center;font-size:15px;font-weight:750;box-shadow:0 3px 12px #020b1a99;white-space:nowrap}
+.spacegame .town-clue:empty{display:none}
+.spacegame .town-clue:after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);border-right:2px solid #d5faff;border-bottom:2px solid #d5faff;background:#fff}
+.spacegame .cannon{position:absolute;z-index:4;bottom:7px;left:50%;width:82px;height:62px;transform:translateX(-50%);filter:drop-shadow(0 0 7px #47eaff88)}
+.spacegame .turret-base{position:absolute;bottom:0;left:50%;width:74px;height:18px;transform:translateX(-50%);border:2px solid #8cecff;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#66b8d0,#225678 70%,#15334c);box-shadow:inset 0 3px 5px #c4f7ff88}
+.spacegame .turret-body{position:absolute;bottom:12px;left:50%;width:46px;height:31px;transform:translateX(-50%);border:2px solid #9deeff;border-radius:16px 16px 10px 10px;background:linear-gradient(145deg,#8de8f4,#347b9b 55%,#1d4b68);box-shadow:inset -5px -5px 0 #173e59}
+.spacegame .turret-joint{position:absolute;bottom:21px;left:50%;width:18px;height:18px;transform:translateX(-50%);border:3px solid #c6f8ff;border-radius:50%;background:#28617d}
+.spacegame .turret-barrel{position:absolute;bottom:29px;left:50%;width:12px;height:42px;transform:translateX(-50%) rotate(var(--aim-angle,0deg));transform-origin:50% 100%;border:2px solid #b1f5ff;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#25617d,#a3f4ff 45%,#347d9b);box-shadow:0 0 9px #47eaff88}
+.spacegame .turret-muzzle{position:absolute;bottom:67px;left:50%;width:20px;height:7px;transform:translateX(-50%);border:2px solid #c5f8ff;border-radius:5px;background:#57eaff;box-shadow:0 0 8px #47eaff}
+.spacegame .laser{display:none;position:absolute;z-index:3;left:calc(50% - 3px);bottom:43px;width:6px;height:var(--beam-length,120px);background:#9ff;box-shadow:0 0 14px 5px #47eaff;transform-origin:bottom center;animation:laser-shot .28s ease-out forwards}
+.spacegame .laser.on{display:block}
+.spacegame .ground{position:absolute;z-index:2;bottom:0;left:0;right:0;height:9px;background:#63d8ff;box-shadow:0 -4px 18px #3ab8ff}
+.spacegame .flightbar{height:7px;background:#ffffff33}
+.spacegame .flightbar i{display:block;height:100%;background:#ffcf61;transform-origin:left;animation:flight-drain var(--flight-time) linear forwards}
+.spacegame .spacepanel{background:#07152f;color:#fff;border-color:#26486c}
+.spacegame .spacepanel .input{border-color:#5d83a4}
+@keyframes asteroid-flight{to{transform:translate(calc(-50% + var(--drift-x,0px)),var(--drift-y,220px))}}
+@keyframes asteroid-explode{to{opacity:0;transform:scale(1.7) rotate(160deg)}}
+@keyframes laser-shot{from{transform:rotate(var(--aim-angle,0deg)) scaleY(.05)}to{transform:rotate(var(--aim-angle,0deg)) scaleY(1)}}
+@keyframes flight-drain{to{transform:scaleX(0)}}
 .bar{height:9px;background:var(--line);border-radius:8px;overflow:hidden;margin:12px 0}
 .bar i{display:block;height:100%;background:var(--green)}
 .flip{min-height:180px;border:3px solid var(--blue);border-radius:16px;background:#f6fbff;display:grid;place-items:center;text-align:center;font-size:30px;font-weight:700;padding:20px;margin:16px 0;cursor:pointer}
 table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 footer{text-align:center;padding:18px;color:var(--muted);font-size:14px}
+@media(max-width:700px){main:has(.spacepanel){padding:0 6px}.spacegame .scene{height:min(65vh,600px);min-height:400px}}
 @media(max-width:550px){.q{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.spacegame .asteroid,.spacegame .flightbar i{animation:none}.spacegame .asteroid.explode,.spacegame .laser{animation-duration:.01ms}}
 </style>
 </head>
 <body>
 <header><h1>🇬🇧 Engelska – Bionic Body <small>Glosläxa vecka 50</small></h1><a href="../../">← Välj läxa</a></header>
 <main id="app"></main>
-<footer>Glosor och läsfrågor från läxbilden · Resultat sparas bara i den här webbläsaren</footer>
+<footer>Glosor och läsfrågor från läxbilden · Resultat, mynt och uppgraderingar sparas i den här webbläsaren</footer>
 <script>
 const WORDS=[
   {en:'everyone else',sv:'alla andra'},
@@ -67,14 +109,45 @@ const READING_QUESTIONS=[
   'What invention did Jake Must come up with?',
   'What is he doing in the afternoon?'
 ];
+const HOUSES=[
+  {id:'cottage',name:'Månhus',icon:'🏠',price:10},
+  {id:'homestead',name:'Stjärngård',icon:'🏡',price:25},
+  {id:'observatory',name:'Rymdslott',icon:'🏰',price:50}
+];
+const FACTORIES=[
+  {id:'workshop',name:'Månverkstad',icon:'🏭',price:30,reward:1},
+  {id:'starFactory',name:'Stjärnfabrik',icon:'🏭',price:60,reward:2},
+  {id:'orbitalFactory',name:'Orbitalfabrik',icon:'🏭',price:100,reward:3}
+];
 const STORE='plugg4fun:engelska:v50';
 const app=document.querySelector('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const load=()=>{try{return JSON.parse(localStorage.getItem(STORE))||{words:{}}}catch{return{words:{}}}};
+const load=()=>{
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORE))||{};
+    const upgrades=saved.upgrades||{};
+    return{
+      ...saved,
+      words:saved.words&&typeof saved.words==='object'&&!Array.isArray(saved.words)?saved.words:{},
+      coins:Number.isSafeInteger(saved.coins)&&saved.coins>=0?saved.coins:0,
+      bestAttack:Number.isSafeInteger(saved.bestAttack)&&saved.bestAttack>=0?saved.bestAttack:0,
+      upgrades:{
+        extraLives:Number.isInteger(upgrades.extraLives)?Math.max(0,Math.min(2,upgrades.extraLives)):0,
+        extraSeconds:Number.isInteger(upgrades.extraSeconds)?Math.max(0,Math.min(3,upgrades.extraSeconds)):0,
+        showWordLength:Number.isInteger(upgrades.showWordLength)?Math.max(0,Math.min(1,upgrades.showWordLength)):0,
+        nearMiss:Number.isInteger(upgrades.nearMiss)?Math.max(0,Math.min(1,upgrades.nearMiss)):0
+      },
+      houses:Array.isArray(saved.houses)?[...new Set(saved.houses.filter(id=>HOUSES.some(house=>house.id===id)))]:[],
+      factories:Array.isArray(saved.factories)?[...new Set(saved.factories.filter(id=>FACTORIES.some(factory=>factory.id===id)))]:[]
+    };
+  }catch{return{words:{},coins:0,bestAttack:0,upgrades:{extraLives:0,extraSeconds:0,showWordLength:0,nearMiss:0},houses:[],factories:[]}}
+};
 let stats=load();
 function save(){localStorage.setItem(STORE,JSON.stringify(stats))}
+function factoryBonus(){return stats.factories.reduce((total,id)=>total+FACTORIES.find(factory=>factory.id===id).reward,0)}
+let attackTimer=null;
 function record(word,ok){
   const s=stats.words[word.en]||(stats.words[word.en]={ok:0,bad:0,streak:0});
   if(ok){s.ok++;s.streak++}else{s.bad++;s.streak=0}
@@ -102,14 +175,18 @@ function accepted(input,answers){
 }
 function home(){
   app.onkeydown=null;
+  clearTimeout(attackTimer);attackTimer=null;
   const weakWords=weak();
-  app.innerHTML=`<section class="panel"><h2>Välj hur du vill träna</h2>
+  app.innerHTML=`<section class="panel"><div class="top"><h2>Välj hur du vill träna</h2><span class="wallet">🪙 ${stats.coins} mynt</span></div>
   <p>Här finns de tio glosorna och fyra läsfrågor från läxbilden. ${weakWords.length?`Du har <b>${weakWords.length}</b> glosor att repetera.`:'Träna lite i taget eller kör ett ordmaraton!'}</p>
+  <p class="hint">Attack of the Words ger 1 mynt per träff.</p>
   <div class="grid">
     <button class="card" data-mode="choice"><div class="icon">🔤</div><h2>Flerval</h2><span class="muted">Välj rätt översättning</span></button>
     <button class="card" data-mode="write"><div class="icon">⌨️</div><h2>Skriv glosan</h2><span class="muted">Skriv översättningen själv</span></button>
+    <button class="card" data-mode="attack"><div class="icon">☄️</div><h2>Attack of the Words</h2><span class="muted">Rädda rymdbyn från glos-asteroiderna!</span></button>
     <button class="card" data-mode="flash"><div class="icon">🃏</div><h2>Vändkort</h2><span class="muted">Gå igenom alla kort i egen takt</span></button>
     <button class="card" data-mode="marathon"><div class="icon">♾️</div><h2>Ordmaraton</h2><span class="muted">Ett ord i taget tills du stoppar</span></button>
+    <button class="card" data-mode="multiplayer"><div class="icon">🎮</div><h2>Spela tillsammans</h2><span class="muted">Skapa eller gå med i ett rum med kod</span></button>
     <button class="card" data-mode="reading"><div class="icon">📖</div><h2>Läsfrågor</h2><span class="muted">Öva på frågorna till texten</span></button>
     <button class="card" data-mode="stats"><div class="icon">📊</div><h2>Resultat</h2><span class="muted">Se vilka glosor du behöver öva mer på</span></button>
   </div></section>`;
@@ -117,8 +194,10 @@ function home(){
 }
 function openMode(mode){
   if(mode==='stats'){statsPage();return}
+  if(mode==='attack'){attackWords();return}
   if(mode==='flash'){flashcards();return}
   if(mode==='marathon'){marathon();return}
+  if(mode==='multiplayer'){multiplayer();return}
   if(mode==='reading'){reading();return}
   setup(mode);
 }
@@ -202,6 +281,256 @@ function summary(state){
   app.querySelector('#again').onclick=()=>setup(state.mode);
   app.querySelector('#menu').onclick=home;
 }
+function shop(){
+  app.onkeydown=null;
+  const livesMax=2,secondsMax=3;
+  const items=[
+    {key:'extraLives',name:'🛡️ Extra liv',price:15,limit:livesMax,description:'Börja varje rymdförsvar med ett extra liv.'},
+    {key:'extraSeconds',name:'⏳ Extra tid',price:20,limit:secondsMax,description:'Lägg till en sekund på varje asteroids nedräkning.'},
+    {key:'showWordLength',name:'🔎 Visa ordlängd',price:25,limit:1,description:'Visa alltid antal bokstäver i det engelska svaret.'},
+    {key:'nearMiss',name:'✍️ Nästan rätt',price:25,limit:1,description:'Visa NÄSTAN RÄTT vid ett litet stavfel, så att spelaren kan rätta svaret och försöka igen.'}
+  ];
+  const houseCards=HOUSES.map(house=>{
+    const owned=stats.houses.includes(house.id);
+    return `<article class="card shopitem"><div><h3 class="homeitem">${house.icon} ${house.name}</h3><p class="muted">Ett nytt hem med en invånare som kan ropa glosledtrådar.</p><b>${house.price} 🪙</b></div>
+    <button class="btn ${owned||stats.coins<house.price?'alt':'green'}" data-house="${house.id}" ${owned||stats.coins<house.price?'disabled':''}>${owned?'Köpt':stats.coins<house.price?'Fler mynt behövs':'Bygg huset'}</button></article>`;
+  }).join('');
+  const factoryCards=FACTORIES.map(factory=>{
+    const owned=stats.factories.includes(factory.id);
+    return `<article class="card shopitem"><div><h3 class="homeitem">${factory.icon} ${factory.name}</h3><p class="muted">Syns i rymdbyn och ger ${factory.reward} extra mynt per träffad asteroid.</p><b>${factory.price} 🪙</b></div>
+    <button class="btn ${owned||stats.coins<factory.price?'alt':'green'}" data-factory="${factory.id}" ${owned||stats.coins<factory.price?'disabled':''}>${owned?'Köpt':stats.coins<factory.price?'Fler mynt behövs':'Bygg fabriken'}</button></article>`;
+  }).join('');
+  app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="back">← Till Attack of the Words</button><span class="wallet">🪙 ${stats.coins} mynt</span></div>
+  <h2>🛒 Uppgraderingsbutik</h2><p>Samla mynt genom att skjuta ner asteroider i <b>Attack of the Words</b>. Uppgraderingarna sparas i den här webbläsaren.</p>
+  ${items.map(item=>{
+    const level=stats.upgrades[item.key];
+    const maxed=level>=item.limit;
+    return `<article class="card shopitem"><div><h3>${item.name} · nivå ${level}/${item.limit}</h3><p class="muted">${item.description}</p><b>${item.price} 🪙</b></div>
+    <button class="btn ${maxed||stats.coins<item.price?'alt':'green'}" data-buy="${item.key}" ${maxed||stats.coins<item.price?'disabled':''}>${maxed?'Fullt uppgraderad':stats.coins<item.price?'Fler mynt behövs':'Köp uppgradering'}</button></article>`;
+  }).join('')}
+  <h2>🏘️ Bygg ut rymdbyn</h2><p>Varje nytt hus får en invånare. Ju fler invånare du har, desto oftare ropar någon första bokstaven och ordets längd.</p>
+  ${houseCards}
+  <h2>🏭 Fabriker</h2><p>Fabrikerna syns i rymdbyn och ger extra mynt varje gång du skjuter ner en asteroid.</p>
+  ${factoryCards}
+  <p class="hint">Extra liv och tid gäller för varje ny omgång. Upp till ${3+livesMax} liv, ${secondsMax} extra sekunder, permanent ordlängdsvisning och NÄSTAN RÄTT-ledtråd kan köpas. Varje hustyp kan byggas en gång.</p></section>`;
+  app.querySelector('#back').onclick=attackWords;
+  app.querySelectorAll('[data-buy]').forEach(button=>button.onclick=()=>{
+    const item=items.find(entry=>entry.key===button.dataset.buy);
+    if(!item||stats.coins<item.price||stats.upgrades[item.key]>=item.limit)return;
+    stats.coins-=item.price;
+    stats.upgrades[item.key]++;
+    save();
+    shop();
+  });
+  app.querySelectorAll('[data-house]').forEach(button=>button.onclick=()=>{
+    const house=HOUSES.find(entry=>entry.id===button.dataset.house);
+    if(!house||stats.houses.includes(house.id)||stats.coins<house.price)return;
+    stats.coins-=house.price;
+    stats.houses.push(house.id);
+    save();
+    shop();
+  });
+  app.querySelectorAll('[data-factory]').forEach(button=>button.onclick=()=>{
+    const factory=FACTORIES.find(entry=>entry.id===button.dataset.factory);
+    if(!factory||stats.factories.includes(factory.id)||stats.coins<factory.price)return;
+    stats.coins-=factory.price;
+    stats.factories.push(factory.id);
+    save();
+    shop();
+  });
+}
+function attackWords(){
+  app.onkeydown=null;
+  clearTimeout(attackTimer);attackTimer=null;
+  const extraLives=stats.upgrades.extraLives,extraSeconds=stats.upgrades.extraSeconds;
+  app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="back">← Meny</button><button class="btn alt" id="openShop">🛒 Uppgraderingsbutik</button></div>
+  <h2>☄️ Attack of the Words</h2>
+  <p>En asteroid är på väg mot rymdbyn! På asteroiden står en svensk glosa. Skriv ordet på engelska innan den träffar byn.</p>
+  <p class="wallet">🪙 ${stats.coins} mynt</p>
+  <ul><li>Rätt svar skjuter ner asteroiden, ger en poäng och tjänar 1 mynt.</li><li>Du börjar med ${3+extraLives} liv.</li><li>Asteroiderna kommer snabbare ju fler du skjuter ner.</li></ul>
+  ${stats.upgrades.showWordLength?'<p>🔎 Bokstavsantalet i det engelska svaret visas alltid.</p>':''}
+  ${stats.upgrades.nearMiss?'<p>✍️ Små stavfel visas som NÄSTAN RÄTT och behöver rättas innan asteroiden skjuts ner.</p>':''}
+  <p class="hint">Dina uppgraderingar: ${extraLives} extra liv · ${extraSeconds} extra sekunder per asteroid · ${stats.houses.length} invånare · fabriker ger +${factoryBonus()} mynt per träff · Bästa poäng: ${stats.bestAttack}</p>
+  <p><button class="btn green" id="startAttack">🚀 Starta försvar</button></p></section>`;
+  app.querySelector('#back').onclick=home;
+  app.querySelector('#openShop').onclick=shop;
+  app.querySelector('#startAttack').onclick=start;
+
+  function start(){
+    const state={score:0,lives:3+extraLives,round:0,deck:shuffle(WORDS),active:true,resolved:false,cycleClean:true};
+    nextAsteroid();
+
+    function finishGame(){
+      state.active=false;
+      clearTimeout(attackTimer);attackTimer=null;
+      stats.bestAttack=Math.max(stats.bestAttack,state.score);
+      save();
+      app.innerHTML=`<section class="panel"><div class="top"><h2>${state.lives?'🛰️ Försvaret avslutat':'💥 Rymdbyn träffades!'}</h2><span class="wallet">🪙 ${stats.coins} mynt</span></div>
+      <p style="font-size:23px">Du sköt ner <b>${state.score}</b> asteroider och klarade <b>${state.round}</b> glosor.</p>
+      <p>${state.lives?`Du hade ${state.lives} liv kvar.`:'Alla tre liv tog slut.'}</p>
+      <p>Bästa poäng: <b>${stats.bestAttack}</b> · Mynt i spargrisen: <b>${stats.coins}</b></p>
+      <button class="btn green" id="replay">Spela igen</button> <button class="btn alt" id="menu">Till menyn</button></section>`;
+      app.querySelector('#replay').onclick=start;
+      app.querySelector('#menu').onclick=home;
+    }
+
+    function nextAsteroid(){
+      if(!state.active)return;
+      if(state.lives<=0){finishGame();return}
+      clearTimeout(attackTimer);attackTimer=null;
+      if(!state.deck.length){state.deck=shuffle(WORDS);state.cycleClean=true}
+      const word=state.deck.shift();
+      const seconds=Math.max(6,12+extraSeconds-Math.floor(state.score/3));
+      const hintChance=Math.min(.8,stats.houses.length*.25);
+      const residentClue=stats.houses.length&&Math.random()<hintChance
+        ?word.en.split(' ').map(part=>`${part[0]}${'·'.repeat(Math.max(0,part.length-1))}`).join('  ')
+        :null;
+      state.round++;
+      state.resolved=false;
+      app.innerHTML=`<section class="panel spacepanel"><div class="top">
+        <button class="btn alt" id="stopAttack">← Avsluta</button>
+        <span id="attackStats">Poäng: <b>${state.score}</b> · 🪙 ${stats.coins} · Liv: ${'❤️ '.repeat(state.lives)}${'🖤 '.repeat(3+extraLives-state.lives)}</span>
+        <span>Glosa ${state.round}</span></div>
+        <div class="flightbar" style="--flight-time:${seconds}s"><i></i></div>
+        <div class="spacegame" style="--flight-time:${seconds}s" aria-label="Rymdförsvar">
+          <div class="spacehud"><span>☄️ Asteroid på väg mot byn!</span><span>${seconds} sekunder · 🪙 <b id="coinHud">${stats.coins}</b> mynt</span>
+          ${stats.upgrades.showWordLength?`<span>🔎 Ordlängd: ${word.en.split(' ').map(part=>part.length).join(' + ')} bokstäver</span>`:''}</div>
+          <div class="scene">
+            <div class="moon" aria-hidden="true"></div>
+            <div class="asteroid-path" id="asteroidPath"><div class="asteroid" id="asteroid">${esc(word.sv)}</div></div>
+            <div class="laser" id="laser" aria-hidden="true"></div>
+            <div class="town" aria-label="Rymdbyn med ${stats.houses.length} invånare">
+              ${stats.houses.map(id=>{const house=HOUSES.find(entry=>entry.id===id);return `<span class="town-home" title="${esc(house.name)}">${house.icon}<span class="resident" aria-hidden="true">🧑</span></span>`}).join('')}
+              ${stats.factories.map(id=>{const factory=FACTORIES.find(entry=>entry.id===id);return `<span class="town-home" title="${esc(factory.name)}">🏭</span>`}).join('')}
+            </div>
+            <div class="town-clue" id="townClue" aria-live="polite"></div>
+            <div class="cannon" id="cannon" aria-hidden="true"><div class="turret-base"></div><div class="turret-body"></div><div class="turret-joint"></div><div class="turret-barrel"></div><div class="turret-muzzle"></div></div><div class="ground"></div>
+          </div>
+        </div>
+        <form id="attackForm" autocomplete="off">
+          <label for="attackAnswer">Skriv asteroideordet på engelska:</label>
+          <input class="input" id="attackAnswer" maxlength="100" autocapitalize="off" spellcheck="false" placeholder="Skriv på engelska…">
+          <p><button class="btn green" id="fire" type="submit" disabled>🚀 Skjut!</button></p>
+        </form>
+        <div id="attackFeedback" aria-live="polite"></div></section>`;
+      const input=app.querySelector('#attackAnswer');
+      const fire=app.querySelector('#fire');
+      const asteroid=app.querySelector('#asteroid');
+      const asteroidPath=app.querySelector('#asteroidPath');
+      const scene=app.querySelector('.scene');
+      const cannon=app.querySelector('#cannon');
+      const feedback=app.querySelector('#attackFeedback');
+      if(residentClue){
+        const lengths=word.en.split(' ').map(part=>`${part.length}`).join(' + ');
+        app.querySelector('#townClue').textContent=`🗣️ Invånaren ropar: ${residentClue} · ${lengths} bokstäver`;
+      }
+      const sceneWidth=scene.clientWidth;
+      const sceneHeight=scene.clientHeight;
+      const asteroidWidth=asteroidPath.offsetWidth;
+      const asteroidHeight=asteroid.offsetHeight;
+      const fromSide=Math.random()<.35;
+      const startX=fromSide
+        ?(Math.random()<.5?-asteroidWidth/2:sceneWidth+asteroidWidth/2)
+        :(asteroidWidth/2+Math.random()*(sceneWidth-asteroidWidth));
+      const startY=fromSide
+        ?Math.random()*sceneHeight*.48
+        :-asteroidHeight-Math.random()*sceneHeight*.28;
+      const targetX=sceneWidth/2+(Math.random()-.5)*Math.min(sceneWidth*.32,150);
+      const targetY=sceneHeight-asteroidHeight-85;
+      const turretY=sceneHeight-43;
+      asteroidPath.style.setProperty('--start-x',`${startX}px`);
+      asteroidPath.style.setProperty('--start-y',`${startY}px`);
+      asteroidPath.style.setProperty('--drift-x',`${targetX-startX}px`);
+      asteroidPath.style.setProperty('--drift-y',`${targetY-startY}px`);
+      const laser=app.querySelector('#laser');
+      let laserTimer=null;
+      function shootAtAsteroid(){
+        const sceneRect=scene.getBoundingClientRect();
+        const asteroidRect=asteroid.getBoundingClientRect();
+        const shotX=asteroidRect.left-sceneRect.left+asteroidRect.width/2;
+        const shotY=asteroidRect.top-sceneRect.top+asteroidRect.height/2;
+        const shotAngle=Math.atan2(shotX-sceneWidth/2,turretY-shotY)*180/Math.PI;
+        const shotLength=Math.hypot(shotX-sceneWidth/2,turretY-shotY);
+        cannon.style.setProperty('--aim-angle',`${shotAngle}deg`);
+        laser.style.setProperty('--aim-angle',`${shotAngle}deg`);
+        laser.style.setProperty('--beam-length',`${shotLength}px`);
+        laser.classList.remove('on');
+        void laser.offsetWidth;
+        laser.classList.add('on');
+        clearTimeout(laserTimer);
+        laserTimer=setTimeout(()=>{
+          laser.classList.remove('on');
+          cannon.style.setProperty('--aim-angle','0deg');
+        },350);
+      }
+      input.focus();
+      app.querySelector('#stopAttack').onclick=finishGame;
+      input.oninput=()=>{fire.disabled=!input.value.trim()};
+      asteroidPath.onanimationend=event=>{
+        if(event.animationName==='asteroid-flight')missed();
+      };
+      app.querySelector('#attackForm').onsubmit=event=>{
+        event.preventDefault();
+        if(state.resolved||!input.value.trim())return;
+        const submitted=norm(input.value);
+        const target=norm(word.en);
+        const isExact=submitted===target;
+        const isNear=stats.upgrades.nearMiss&&!isExact&&distance(submitted,target)<=Math.max(1,Math.ceil(target.length*.2));
+        if(isExact||(!stats.upgrades.nearMiss&&accepted(input.value,[word.en]))){
+          state.resolved=true;
+          clearTimeout(attackTimer);attackTimer=null;
+          state.score++;
+          const earnedCoins=1+factoryBonus();
+          const completionBonus=state.deck.length===0&&state.cycleClean?30:0;
+          stats.coins+=earnedCoins;
+          stats.coins+=completionBonus;
+          save();
+          record(word,true);
+          app.querySelector('#coinHud').textContent=stats.coins;
+          input.disabled=true;fire.disabled=true;
+          asteroidPath.classList.add('shot');
+          asteroid.classList.add('explode');
+          shootAtAsteroid();
+          app.querySelector('#attackStats').innerHTML=`Poäng: <b>${state.score}</b> · 🪙 ${stats.coins} · Liv: ${'❤️ '.repeat(state.lives)}${'🖤 '.repeat(3+extraLives-state.lives)}`;
+          feedback.innerHTML=`<div class="feedback ok">🎯 Träff! Asteroiden är oskadliggjord. +1 poäng och +${earnedCoins} mynt!${completionBonus?`<br>🏆 Alla ord klarade! +${completionBonus} bonusmynt!`:''}</div>`;
+          attackTimer=setTimeout(nextAsteroid,completionBonus?2200:650);
+        }else{
+          input.value='';
+          fire.disabled=true;
+          shootAtAsteroid();
+          feedback.innerHTML=`<div class="feedback bad">${isNear?'<b>✍️ NÄSTAN RÄTT!</b> ':'💨 Skottet missade!'}${isNear?'Kontrollera stavningen och försök igen.':'Försök igen innan asteroiden når byn.'}</div>`;
+          input.focus();
+        }
+      };
+      attackTimer=setTimeout(missed,seconds*1000+100);
+
+      function missed(){
+        if(!state.active||state.resolved)return;
+        state.resolved=true;
+        clearTimeout(attackTimer);attackTimer=null;
+        state.lives--;
+        state.cycleClean=false;
+        record(word,false);
+        input.disabled=true;fire.disabled=true;
+        asteroidPath.classList.add('shot');
+        asteroid.classList.add('explode');
+        app.querySelector('#attackStats').innerHTML=`Poäng: <b>${state.score}</b> · 🪙 ${stats.coins} · Liv: ${'❤️ '.repeat(state.lives)}${'🖤 '.repeat(3+extraLives-state.lives)}`;
+        const lifeMessage=state.lives
+          ?`Du har ${state.lives} liv kvar.`
+          :'Inga liv kvar. Du kommer tillbaka till uppgraderingsskärmen.';
+        feedback.innerHTML=`<div class="feedback bad"><b>💥 Asteroiden kraschade in i byn!</b><br>Rätt svar var <b>${esc(word.en)}</b>.<br>${lifeMessage}</div>`;
+        if(state.lives){
+          attackTimer=setTimeout(nextAsteroid,2200);
+        }else{
+          state.active=false;
+          stats.bestAttack=Math.max(stats.bestAttack,state.score);
+          save();
+          attackTimer=setTimeout(attackWords,2800);
+        }
+      }
+    }
+  }
+}
 function flashcards(){
   const deck=shuffle(WORDS);let index=0,showEnglish=true;
   function draw(){
@@ -250,6 +579,176 @@ function marathon(){
   }
   next();
 }
+function multiplayer(){
+  app.onkeydown=null;
+  const URL_KEY='plugg4fun:multiplayer-url';
+  let socket=null,playerId='',room=null,notice='',answerDraft='',answerFeedback=null,lastRound=0;
+  let serverUrl=localStorage.getItem(URL_KEY)||'';
+  const escAttr=s=>esc(s).replace(/'/g,'&#39;');
+  const send=message=>{
+    if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify(message));
+  };
+  const disconnect=()=>{
+    if(socket){
+      if(socket.readyState===WebSocket.OPEN)send({type:'leave'});
+      socket.close();
+      socket=null;
+    }
+    room=null;playerId='';answerFeedback=null;answerDraft='';lastRound=0;
+  };
+  const back=()=>{
+    disconnect();
+    home();
+  };
+  const renderConnect=error=> {
+    app.innerHTML=`<section class="panel"><button class="btn alt" id="back">← Meny</button><h2>🎮 Spela tillsammans</h2>
+    <p>För multiplayer behöver du ansluta till familjens spelserver. Be en vuxen om serveradressen.</p>
+    <label for="serverUrl">WebSocket-adress</label><input class="input" id="serverUrl" autocomplete="url" spellcheck="false" placeholder="wss://games.example.org/ws" value="${escAttr(serverUrl)}">
+    ${error?`<p class="error" role="alert">${esc(error)}</p>`:''}
+    <p><button class="btn green" id="connect">Anslut</button></p>
+    <p class="hint">Adressen sparas bara i den här webbläsaren. Använd wss:// för en säker anslutning.</p></section>`;
+    app.querySelector('#back').onclick=back;
+    app.querySelector('#connect').onclick=()=>{
+      const value=app.querySelector('#serverUrl').value.trim();
+      serverUrl=value;
+      let parsed;
+      try{parsed=new URL(value)}catch{renderConnect('Skriv en giltig serveradress.');return}
+      if(!['ws:','wss:'].includes(parsed.protocol)||!parsed.pathname.endsWith('/ws')){
+        renderConnect('Adressen ska börja med ws:// eller wss:// och sluta med /ws.');
+        return;
+      }
+      connect(value);
+    };
+  };
+  const renderJoin=error=>{
+    app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="back">← Avsluta</button><span class="hint">Ansluten till spelservern</span></div>
+    <h2>Skapa eller gå med i ett rum</h2>
+    <label for="playerName">Smeknamn (påhittat namn, max 20 tecken)</label><input class="input" id="playerName" maxlength="20" value="Spelare" autocomplete="off">
+    <div class="grid" style="margin-top:12px">
+      <button class="card" id="createRoom"><div class="icon">✨</div><h2>Skapa nytt rum</h2><span class="muted">Du blir värd och får en rumskod att dela.</span></button>
+      <div class="card"><h2>Gå med i rum</h2><label for="roomCode">Rumskod (8 tecken)</label><input class="input" id="roomCode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="XXXXXXXX">
+      <p><button class="btn" id="joinRoom">Gå med</button></p></div>
+    </div>${error?`<p class="error" role="alert">${esc(error)}</p>`:''}
+    <p class="hint">Upp till åtta spelare. Rummet och poängen är tillfälliga och försvinner när spelet stängs eller servern startas om.</p></section>`;
+    app.querySelector('#back').onclick=back;
+    const name=()=>app.querySelector('#playerName').value.trim();
+    app.querySelector('#createRoom').onclick=()=>send({type:'create',name:name()});
+    app.querySelector('#joinRoom').onclick=()=>send({type:'join',name:name(),code:app.querySelector('#roomCode').value.trim().toUpperCase()});
+  };
+  const renderRoom=()=>{
+    if(!room)return;
+    const answerInput=app.querySelector('#multiAnswer');
+    const hadFocus=answerInput&&document.activeElement===answerInput;
+    if(answerInput&&!answerFeedback)answerDraft=answerInput.value;
+    const players=[...room.players].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
+    const player=room.players.find(item=>item.id===playerId);
+    const isHost=room.hostId===playerId;
+    const playerRows=players.map((item,index)=>`<li><b>${index+1}. ${esc(item.name)}</b> · ${item.score} p ${room.phase==='playing'?`<span class="${item.answered?'answered':''}">${item.answered?'✓ svarat':'… tänker'}</span>`:''}</li>`).join('');
+    let body='';
+    if(room.phase==='lobby'){
+      body=`<h2>Väntar på spelare</h2><p>Dela den här rumskoden med de andra:</p><div class="roomcode" id="roomCodeDisplay">${esc(room.code)}</div>
+      <p><button class="btn alt" id="copyCode">Kopiera rumskod</button></p><h3>Spelare (${players.length}/8)</h3><ul class="playerlist">${playerRows}</ul>
+      ${isHost?`<div class="grid"><div><label for="multiDirection">Riktning</label><select class="input" id="multiDirection"><option value="mix">Blandat</option><option value="en">Engelska → svenska</option><option value="sv">Svenska → engelska</option></select></div>
+      <div><label for="multiRounds">Antal frågor</label><select class="input" id="multiRounds"><option value="5">5</option><option value="10" selected>10</option></select></div></div>
+      <p><button class="btn green" id="startGame" ${players.length<2?'disabled':''}>Starta spelet</button></p>
+      ${players.length<2?'<p class="hint">Vänta tills minst en annan spelare har gått med.</p>':''}`:'<p class="hint">Vänta tills värden startar spelet.</p>'}`;
+    }else if(room.phase==='playing'){
+      const question=room.question;
+      const hasAnswered=Boolean(player?.answered||answerFeedback);
+      const progress=`Fråga ${room.round}/${room.rounds} · ${room.answeredCount}/${players.length} har svarat`;
+      body=`<div class="top"><span>${esc(progress)}</span><span>${room.phase==='playing'?'Poäng visas live':''}</span></div>
+      <div class="bar"><i style="width:${(room.round-1)/room.rounds*100}%"></i></div>
+      <h2>${question.direction==='en'?'Översätt till svenska':'Översätt till engelska'}</h2><div class="q">${esc(question.prompt)}</div>
+      ${hasAnswered?`<div class="hint">Du har svarat på frågan. Vänta på nästa fråga från värden.</div>`:
+        `<input class="input" id="multiAnswer" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Skriv ditt svar här" value="${escAttr(answerDraft)}">
+        <p><button class="btn green" id="sendAnswer" ${answerDraft.trim()?'':'disabled'}>Svara</button></p>`}
+      ${answerFeedback?`<div class="feedback ${answerFeedback.correct?'ok':'bad'}">${answerFeedback.correct?`✅ Rätt! +${answerFeedback.points} poäng${answerFeedback.firstCorrect?' · snabbast rätt!':''}`:`❌ Inte riktigt. Rätt svar: <b>${esc(answerFeedback.answer)}</b>`}</div>`:''}
+      <h3>Poäng</h3><ul class="playerlist">${playerRows}</ul>
+      ${isHost?`<p><button class="btn" id="nextQuestion">${room.round===room.rounds?'Visa resultat':'Nästa fråga →'}</button></p><p class="hint">Värden kan gå vidare när alla svarat, eller tidigare.</p>`:
+        '<p class="hint">När alla har svarat går värden vidare till nästa fråga.</p>'}`;
+    }else{
+      body=`<h2>🏁 Spelet är klart!</h2><h3>Slutresultat</h3><ol class="playerlist">${players.map(item=>`<li><b>${esc(item.name)}</b> · ${item.score} poäng</li>`).join('')}</ol>
+      ${players.length&&players[0].score>0?`<p>🏆 Bra spelat, ${esc(players[0].name)}!</p>`:''}`;
+    }
+    app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="leaveRoom">← Lämna rum</button><span>Rum <b>${esc(room.code)}</b></span></div>${notice?`<p class="error" role="alert">${esc(notice)}</p>`:''}${body}</section>`;
+    app.querySelector('#leaveRoom').onclick=back;
+    if(room.phase==='lobby'){
+      app.querySelector('#copyCode').onclick=async()=>{
+        try{await navigator.clipboard.writeText(room.code);app.querySelector('#copyCode').textContent='✅ Kopierad'}
+        catch{prompt('Kopiera rumskoden:',room.code)}
+      };
+      if(isHost)app.querySelector('#startGame').onclick=()=>send({
+        type:'start',
+        direction:app.querySelector('#multiDirection').value,
+        rounds:+app.querySelector('#multiRounds').value
+      });
+    }
+    if(room.phase==='playing'){
+      const input=app.querySelector('#multiAnswer');
+      if(input){
+        const submit=()=>{
+          const value=input.value.trim();
+          if(!value)return;
+          answerDraft=value;
+          send({type:'answer',answer:value});
+        };
+        const button=app.querySelector('#sendAnswer');
+        input.oninput=()=>{answerDraft=input.value;button.disabled=!input.value.trim()};
+        input.onkeydown=event=>{if(event.key==='Enter')submit()};
+        button.onclick=submit;
+        if(hadFocus)input.focus();
+      }
+      if(isHost)app.querySelector('#nextQuestion').onclick=()=>send({type:'next'});
+    }
+  };
+  const connect=url=>{
+    let candidate;
+    try{candidate=new WebSocket(url)}catch{renderConnect('Kunde inte öppna anslutningen. Kontrollera serveradressen.');return}
+    socket=candidate;
+    notice='';
+    renderConnect('Ansluter…');
+    candidate.onopen=()=>{
+      localStorage.setItem(URL_KEY,url);
+      renderJoin();
+    };
+    candidate.onmessage=event=>{
+      let message;
+      try{message=JSON.parse(event.data)}catch{return}
+      if(message.type==='joined'){
+        playerId=message.playerId;room=message.room;notice='';renderRoom();
+      }else if(message.type==='room'){
+        const newRound=message.room.question?.round||0;
+        if(newRound!==lastRound){answerDraft='';answerFeedback=null;lastRound=newRound}
+        notice='';
+        room=message.room;renderRoom();
+      }else if(message.type==='answerResult'){
+        answerFeedback=message;
+        const question=room?.question;
+        if(question){
+          const word=question.direction==='en'
+            ?{en:question.prompt,sv:message.answer}
+            :{en:message.answer,sv:question.prompt};
+          record(word,message.correct);
+        }
+        renderRoom();
+      }else if(message.type==='error'){
+        notice=message.message;
+        if(room)renderRoom();
+        else renderJoin(notice);
+      }else if(message.type==='left'){
+        candidate.close();
+      }
+    };
+    candidate.onerror=()=>{};
+    candidate.onclose=()=>{
+      if(socket!==candidate)return;
+      socket=null;
+      if(room){room=null;playerId='';renderConnect('Anslutningen bröts. Kontrollera servern och försök ansluta igen.')}
+      else renderConnect('Kunde inte ansluta. Kontrollera adressen och att spelservern är igång.');
+    };
+  };
+  renderConnect(notice);
+}
 function reading(){
   let index=0;
   function draw(){
@@ -271,10 +770,12 @@ function statsPage(){
   app.innerHTML=`<section class="panel"><button class="btn alt" id="back">← Meny</button><h2>📊 Dina resultat</h2>
   <p>${answered?`Du har svarat på ${answered} glosfrågor.`:'Du har inte tränat på glosorna ännu.'}</p>
   ${weakWords.length?`<h3>Glosor att repetera</h3><table>${weakWords.map(w=>{const s=stats.words[w.en];return `<tr><td>${esc(w.en)} = ${esc(w.sv)}</td><td>${s.bad} fel · ${s.ok} rätt</td></tr>`}).join('')}</table>`:'<p>Inga glosor behöver extra repetition just nu 🎉</p>'}
-  <p><button class="btn green" id="practice" ${weakWords.length?'':'disabled'}>Öva glosorna här</button> <button class="btn red" id="reset">Nollställ resultat</button></p></section>`;
+  <p class="wallet">🪙 ${stats.coins} mynt · 🛡️ ${stats.upgrades.extraLives} extra liv · ⏳ ${stats.upgrades.extraSeconds} extra sekunder</p>
+  <p><button class="btn green" id="practice" ${weakWords.length?'':'disabled'}>Öva glosorna här</button> <button class="btn red" id="reset">Nollställ glosresultat</button></p>
+  <p class="hint">Att nollställa tar bort glosresultat och bästa poäng, men behåller mynt och köpta uppgraderingar.</p></section>`;
   app.querySelector('#back').onclick=home;
   app.querySelector('#practice').onclick=()=>quiz('write','mix',weakWords.length,weakWords);
-  app.querySelector('#reset').onclick=()=>{if(confirm('Nollställa resultaten för engelskaläxan?')){stats={words:{}};save();statsPage()}};
+  app.querySelector('#reset').onclick=()=>{if(confirm('Nollställa glosresultat och bästa poäng? Mynt och uppgraderingar behålls.')){stats={...stats,words:{},bestAttack:0};save();statsPage()}};
 }
 home();
 </script>
