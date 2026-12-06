@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engelskaläxa vecka 50 – Bionic Body</title>
+<style>
+:root{--bg:#eef7ff;--card:#fff;--ink:#1f3042;--blue:#2878b8;--line:#c9e0f2;--green:#267a4a;--red:#bc354a;--muted:#61788d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(100deg,#2878b8,#64a8d7);color:white;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:22px;margin:0;flex:1}
+header a{color:white}
+main{max-width:900px;margin:18px auto;padding:0 14px}
+.panel,.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--blue);color:white;border:0;border-radius:11px;padding:10px 16px;font-weight:650}
+.btn.alt{background:white;color:var(--ink);border:2px solid var(--line)}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{margin:0;text-align:left;color:var(--ink);transition:.15s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .icon{font-size:30px}.card h2{margin:4px 0}
+.hint,.muted{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.q{font-size:27px;font-weight:700;margin:18px 0 8px;overflow-wrap:anywhere}
+.input{width:100%;font:inherit;font-size:21px;padding:10px 12px;border:2px solid var(--line);border-radius:11px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:14px 0}
+.opt{background:white;border:2px solid var(--line);border-radius:11px;padding:12px;text-align:left;font-weight:600}
+.opt:focus-visible,.opt.sel{outline:3px solid var(--blue);outline-offset:2px}
+.opt.ok{background:#dff4e7;border-color:var(--green)}.opt.bad{background:#ffe0e4;border-color:var(--red)}
+.feedback{margin-top:12px;padding:12px;border-radius:11px;font-weight:600}
+.feedback.ok{background:#dff4e7}.feedback.bad{background:#ffe0e4}
+.bar{height:9px;background:var(--line);border-radius:8px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--green)}
+.flip{min-height:180px;border:3px solid var(--blue);border-radius:16px;background:#f6fbff;display:grid;place-items:center;text-align:center;font-size:30px;font-weight:700;padding:20px;margin:16px 0;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:14px}
+@media(max-width:550px){.q{font-size:23px}}
+</style>
+</head>
+<body>
+<header><h1>🇬🇧 Engelska – Bionic Body <small>Glosläxa vecka 50</small></h1><a href="../../">← Välj läxa</a></header>
+<main id="app"></main>
+<footer>Glosor och läsfrågor från läxbilden · Resultat sparas bara i den här webbläsaren</footer>
+<script>
+const WORDS=[
+  {en:'everyone else',sv:'alla andra'},
+  {en:'go ahead',sv:'fortsätta'},
+  {en:'comfortable',sv:'bekväm'},
+  {en:'gadget',sv:'pryl'},
+  {en:'device',sv:'apparat'},
+  {en:'impossible',sv:'omöjlig'},
+  {en:'fall apart',sv:'falla sönder'},
+  {en:'human',sv:'mänskliga'},
+  {en:'feeling',sv:'känsel'},
+  {en:'lean over',sv:'luta sig över'}
+];
+const READING_QUESTIONS=[
+  'What year is it in the text?',
+  'Why is Jake Must in the hospital?',
+  'What invention did Jake Must come up with?',
+  'What is he doing in the afternoon?'
+];
+const STORE='plugg4fun:engelska:v50';
+const app=document.querySelector('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const load=()=>{try{return JSON.parse(localStorage.getItem(STORE))||{words:{}}}catch{return{words:{}}}};
+let stats=load();
+function save(){localStorage.setItem(STORE,JSON.stringify(stats))}
+function record(word,ok){
+  const s=stats.words[word.en]||(stats.words[word.en]={ok:0,bad:0,streak:0});
+  if(ok){s.ok++;s.streak++}else{s.bad++;s.streak=0}
+  save();
+}
+function weak(){return WORDS.filter(w=>{const s=stats.words[w.en];return s&&s.bad>0&&s.streak<2})}
+function norm(s){return String(s).toLowerCase().trim().replace(/[.,!?;:'"“”]/g,'').replace(/\s+/g,' ')}
+function distance(a,b){
+  const row=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    let prev=row[0];row[0]=i;
+    for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old}
+  }
+  return row[b.length];
+}
+function accepted(input,answers){
+  const value=norm(input);
+  if(!value)return false;
+  return answers.some(answer=>{
+    const target=norm(answer);
+    if(value===target)return true;
+    const limit=target.length>9?2:target.length>4?1:0;
+    return limit>0&&distance(value,target)<=limit;
+  });
+}
+function home(){
+  app.onkeydown=null;
+  const weakWords=weak();
+  app.innerHTML=`<section class="panel"><h2>Välj hur du vill träna</h2>
+  <p>Här finns de tio glosorna och fyra läsfrågor från läxbilden. ${weakWords.length?`Du har <b>${weakWords.length}</b> glosor att repetera.`:'Träna lite i taget eller kör ett ordmaraton!'}</p>
+  <div class="grid">
+    <button class="card" data-mode="choice"><div class="icon">🔤</div><h2>Flerval</h2><span class="muted">Välj rätt översättning</span></button>
+    <button class="card" data-mode="write"><div class="icon">⌨️</div><h2>Skriv glosan</h2><span class="muted">Skriv översättningen själv</span></button>
+    <button class="card" data-mode="flash"><div class="icon">🃏</div><h2>Vändkort</h2><span class="muted">Gå igenom alla kort i egen takt</span></button>
+    <button class="card" data-mode="marathon"><div class="icon">♾️</div><h2>Ordmaraton</h2><span class="muted">Ett ord i taget tills du stoppar</span></button>
+    <button class="card" data-mode="reading"><div class="icon">📖</div><h2>Läsfrågor</h2><span class="muted">Öva på frågorna till texten</span></button>
+    <button class="card" data-mode="stats"><div class="icon">📊</div><h2>Resultat</h2><span class="muted">Se vilka glosor du behöver öva mer på</span></button>
+  </div></section>`;
+  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>openMode(b.dataset.mode));
+}
+function openMode(mode){
+  if(mode==='stats'){statsPage();return}
+  if(mode==='flash'){flashcards();return}
+  if(mode==='marathon'){marathon();return}
+  if(mode==='reading'){reading();return}
+  setup(mode);
+}
+function setup(mode){
+  app.innerHTML=`<section class="panel"><button class="btn alt" id="back">← Meny</button><h2>${mode==='choice'?'🔤 Flerval':'⌨️ Skriv glosan'}</h2>
+  <p>Välj riktning:</p><div class="chips" id="directions">
+  <button class="chip on" data-dir="en">🇬🇧 Engelska → svenska</button><button class="chip" data-dir="sv">🇸🇪 Svenska → engelska</button><button class="chip" data-dir="mix">🔀 Blandat</button></div>
+  <p>Hur många frågor?</p><div class="chips" id="counts">
+  <button class="chip" data-count="5">5</button><button class="chip on" data-count="10">Alla 10</button></div>
+  <button class="btn green" id="start">Starta</button></section>`;
+  let dir='en',count=10;
+  app.querySelector('#back').onclick=home;
+  app.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{dir=b.dataset.dir;app.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('on',x===b))});
+  app.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{count=+b.dataset.count;app.querySelectorAll('[data-count]').forEach(x=>x.classList.toggle('on',x===b))});
+  app.querySelector('#start').onclick=()=>quiz(mode,dir,count);
+}
+function quiz(mode,dir,count,source=WORDS){
+  const deck=shuffle(source).slice(0,count);
+  const state={mode,dir,deck,index:0,correct:0,answered:false};
+  ask();
+  function ask(){
+    app.onkeydown=null;
+    state.answered=false;
+    if(state.index>=deck.length){summary(state);return}
+    const word=deck[state.index],direction=dir==='mix'?pick(['en','sv']):dir;
+    const prompt=direction==='en'?word.en:word.sv;
+    const answers=direction==='en'?[word.sv]:[word.en];
+    const options=mode==='choice'?shuffle([word,...shuffle(WORDS.filter(w=>w!==word)).slice(0,3)]):[];
+    app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="quit">← Avsluta</button><span>Fråga ${state.index+1}/${deck.length} · ✅ ${state.correct}</span></div>
+    <div class="bar"><i style="width:${state.index/deck.length*100}%"></i></div>
+    <div class="q">${esc(prompt)}</div><p class="hint">${direction==='en'?'Skriv eller välj den svenska översättningen.':'Skriv eller välj det engelska ordet.'}</p>
+    ${mode==='choice'?`<div class="opts">${options.map((w,i)=>`<button class="opt" data-i="${i}">${esc(direction==='en'?w.sv:w.en)}</button>`).join('')}</div><p class="hint">Använd piltangenterna eller tangenterna 1–4 för att välja.</p>`:
+      `<input class="input" id="answer" autocomplete="off" spellcheck="false" placeholder="Skriv svaret här"><p><button class="btn" id="check" disabled>Kolla</button></p>`}
+    <div id="feedback"></div><div id="next"></div></section>`;
+    app.querySelector('#quit').onclick=home;
+    const finish=(answer,chosenButton)=>{
+      if(state.answered)return;
+      state.answered=true;
+      const correct=accepted(answer,answers);
+      if(correct)state.correct++;
+      record(word,correct);
+      app.querySelectorAll('.opt').forEach(b=>{
+        b.disabled=true;
+        const i=+b.dataset.i;
+        if(accepted(direction==='en'?options[i].sv:options[i].en,answers))b.classList.add('ok');
+      });
+      if(chosenButton&&!correct)chosenButton.classList.add('bad');
+      const fb=app.querySelector('#feedback');
+      fb.innerHTML=`<div class="feedback ${correct?'ok':'bad'}">${correct?'✅ Rätt svar!':'❌ Rätt svar: <b>'+esc(answers[0])+'</b>'}</div>`;
+      if(app.querySelector('#answer'))app.querySelector('#answer').disabled=true;
+      if(app.querySelector('#check'))app.querySelector('#check').disabled=true;
+      app.querySelector('#next').innerHTML=`<button class="btn green" id="continue">${state.index===deck.length-1?'Visa resultat':'Nästa fråga →'}</button>`;
+      app.querySelector('#continue').focus();
+      app.querySelector('#continue').onclick=()=>{state.index++;ask()};
+    };
+    if(mode==='choice'){
+      const buttons=[...app.querySelectorAll('.opt')];
+      buttons[0].focus();
+      buttons.forEach(b=>b.onclick=()=>finish(direction==='en'?options[+b.dataset.i].sv:options[+b.dataset.i].en,b));
+      app.onkeydown=e=>{
+        if(state.answered)return;
+        const current=buttons.findIndex(b=>b===document.activeElement);
+        if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
+          e.preventDefault();const step=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;buttons[(current+step+buttons.length)%buttons.length].focus();
+        }else if(/^[1-4]$/.test(e.key)){buttons[+e.key-1].click()}
+        else if(e.key==='Enter'&&current>=0)buttons[current].click();
+      };
+    }else{
+      const input=app.querySelector('#answer'),check=app.querySelector('#check');
+      input.focus();
+      input.oninput=()=>check.disabled=!input.value.trim();
+      check.onclick=()=>{if(input.value.trim())finish(input.value)};
+      input.onkeydown=e=>{if(e.key==='Enter'&&input.value.trim())finish(input.value)};
+    }
+  }
+}
+function summary(state){
+  const pct=Math.round(state.correct/state.deck.length*100);
+  app.innerHTML=`<section class="panel"><h2>🎉 Bra jobbat!</h2><p style="font-size:22px">${state.correct} av ${state.deck.length} rätt (${pct}%).</p>
+  <button class="btn green" id="again">Öva igen</button> <button class="btn alt" id="menu">Till menyn</button></section>`;
+  app.querySelector('#again').onclick=()=>setup(state.mode);
+  app.querySelector('#menu').onclick=home;
+}
+function flashcards(){
+  const deck=shuffle(WORDS);let index=0,showEnglish=true;
+  function draw(){
+    if(index>=deck.length){home();return}
+    const word=deck[index];
+    app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="back">← Meny</button><span>Kort ${index+1}/${deck.length}</span></div>
+    <div class="flip" id="flip">${esc(showEnglish?word.en:word.sv)}</div><p class="hint">Tryck på kortet för att vända det.</p>
+    <button class="btn red" id="no">Behöver öva</button> <button class="btn green" id="yes">Kunde!</button></section>`;
+    app.querySelector('#back').onclick=home;
+    app.querySelector('#flip').onclick=()=>{showEnglish=!showEnglish;draw()};
+    app.querySelector('#no').onclick=()=>{record(word,false);index++;showEnglish=true;draw()};
+    app.querySelector('#yes').onclick=()=>{record(word,true);index++;showEnglish=true;draw()};
+  }
+  draw();
+}
+function marathon(){
+  const state={n:0,ok:0,bad:0,deck:shuffle(WORDS),missed:new Set()};
+  const next=()=>{if(!state.deck.length)state.deck=shuffle(WORDS);ask()};
+  function ask(){
+    const word=state.deck.shift(),direction=pick(['en','sv']),target=direction==='en'?word.sv:word.en;
+    app.innerHTML=`<section class="panel"><div class="top"><span>♾️ Ordmaraton · ${state.n} svarat · ✅ ${state.ok} · ❌ ${state.bad}</span><button class="btn red" id="stop">⏹ Stopp</button></div>
+    <div class="q">${esc(direction==='en'?word.en:word.sv)}</div><p class="hint">${direction==='en'?'Skriv på svenska':'Skriv på engelska'}</p>
+    <input class="input" id="answer" autocomplete="off" spellcheck="false" placeholder="Skriv svaret här"><p><button class="btn" id="check" disabled>Kolla</button> <button class="btn alt" id="skip">Jag vet inte</button></p><div id="feedback"></div><div id="next"></div></section>`;
+    const input=app.querySelector('#answer'),check=app.querySelector('#check');
+    input.focus();app.querySelector('#stop').onclick=stop;
+    input.oninput=()=>check.disabled=!input.value.trim();
+    const done=given=>{
+      const correct=given!==''&&accepted(given,[target]);
+      state.n++;if(correct)state.ok++;else{state.bad++;state.missed.add(word.en);state.deck.splice(Math.min(3,state.deck.length),0,word)}
+      record(word,correct);input.disabled=true;check.disabled=true;
+      app.querySelector('#skip').disabled=true;
+      app.querySelector('#feedback').innerHTML=`<div class="feedback ${correct?'ok':'bad'}">${correct?'✅ Rätt!':'❌ Rätt svar: <b>'+esc(target)+'</b>'}</div>`;
+      app.querySelector('#next').innerHTML='<button class="btn green" id="nextWord">Nästa ord →</button>';
+      app.querySelector('#nextWord').focus();app.querySelector('#nextWord').onclick=next;
+    };
+    check.onclick=()=>done(input.value);
+    app.querySelector('#skip').onclick=()=>done('');
+    input.onkeydown=e=>{if(e.key==='Enter'&&input.value.trim())done(input.value)};
+  }
+  function stop(){
+    const missed=WORDS.filter(w=>state.missed.has(w.en));
+    app.innerHTML=`<section class="panel"><h2>⏹ Bra jobbat!</h2><p>${state.n} ord · ✅ ${state.ok} rätt · ❌ ${state.bad} fel</p>
+    ${missed.length?`<h3>Repetera de här</h3><table>${missed.map(w=>`<tr><td>${esc(w.en)}</td><td>${esc(w.sv)}</td></tr>`).join('')}</table>`:'<p>Inga missade ord 🎉</p>'}
+    <p><button class="btn green" id="again">Kör igen</button> <button class="btn alt" id="menu">Till menyn</button></p></section>`;
+    app.querySelector('#again').onclick=marathon;app.querySelector('#menu').onclick=home;
+  }
+  next();
+}
+function reading(){
+  let index=0;
+  function draw(){
+    const q=READING_QUESTIONS[index];
+    app.innerHTML=`<section class="panel"><div class="top"><button class="btn alt" id="back">← Meny</button><span>Textfråga ${index+1}/${READING_QUESTIONS.length}</span></div>
+    <p class="hint">Läs texten “Bionic Body” och svara på engelska. Jag har inte facit eftersom själva texten inte fanns med i bilden.</p>
+    <div class="q">${esc(q)}</div><textarea class="input" id="answer" rows="3" placeholder="Skriv eller formulera svaret högt"></textarea>
+    <p><button class="btn green" id="done" disabled>Jag har svarat</button></p><div class="hint">Jämför svaret med texten eller be en vuxen kontrollera det.</div></section>`;
+    app.querySelector('#back').onclick=home;
+    const answer=app.querySelector('#answer'),button=app.querySelector('#done');
+    answer.focus();answer.oninput=()=>button.disabled=!answer.value.trim();
+    button.onclick=()=>{index++;index<READING_QUESTIONS.length?draw():home()};
+  }
+  draw();
+}
+function statsPage(){
+  const answered=Object.values(stats.words).reduce((n,s)=>n+s.ok+s.bad,0);
+  const weakWords=weak();
+  app.innerHTML=`<section class="panel"><button class="btn alt" id="back">← Meny</button><h2>📊 Dina resultat</h2>
+  <p>${answered?`Du har svarat på ${answered} glosfrågor.`:'Du har inte tränat på glosorna ännu.'}</p>
+  ${weakWords.length?`<h3>Glosor att repetera</h3><table>${weakWords.map(w=>{const s=stats.words[w.en];return `<tr><td>${esc(w.en)} = ${esc(w.sv)}</td><td>${s.bad} fel · ${s.ok} rätt</td></tr>`}).join('')}</table>`:'<p>Inga glosor behöver extra repetition just nu 🎉</p>'}
+  <p><button class="btn green" id="practice" ${weakWords.length?'':'disabled'}>Öva glosorna här</button> <button class="btn red" id="reset">Nollställ resultat</button></p></section>`;
+  app.querySelector('#back').onclick=home;
+  app.querySelector('#practice').onclick=()=>quiz('write','mix',weakWords.length,weakWords);
+  app.querySelector('#reset').onclick=()=>{if(confirm('Nollställa resultaten för engelskaläxan?')){stats={words:{}};save();statsPage()}};
+}
+home();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugg4Fun – välj läxa</title>
+<style>
+:root{--bg:#fff0f6;--ink:#382537;--pink:#d63384;--line:#f2c8dc;--muted:#806a7b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(100deg,#d63384,#f18dbd);color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,5vw,42px)}
+header p{margin:4px 0 0}
+main{max-width:900px;margin:26px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;color:inherit;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px;transition:.15s}
+a.card:hover,a.card:focus-visible{border-color:var(--pink);transform:translateY(-3px);outline:3px solid #f7c5df}
+.icon{font-size:38px}
+h2{margin:4px 0 6px}
+.meta{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:24px}
+</style>
+</head>
+<body>
+<header><h1>🌸 Plugg4Fun</h1><p>Vad vill du träna på idag?</p></header>
+<main>
+  <div class="grid" aria-label="Välj prov eller läxa">
+    <a class="card" href="spanska/qb7-unidad-2a-2b/">
+      <div class="icon" aria-hidden="true">🇪🇸</div>
+      <h2>Spanska – prov 2</h2>
+      <p>Qué bien 7, Unidad 2A–2B. Glosor, siffror, grammatik och beskrivningar.</p>
+      <div class="meta">Öppna spanskaspelen →</div>
+    </a>
+    <a class="card" href="engelska/engelskalaxa-v50/">
+      <div class="icon" aria-hidden="true">🇬🇧</div>
+      <h2>Engelska – läxa vecka 50</h2>
+      <p>Bionic Body. Träna glosor och repetera frågorna till texten.</p>
+      <div class="meta">Öppna engelskaövningarna →</div>
+    </a>
+  </div>
+</main>
+<footer>Fler prov och förhör kan läggas till som egna kort här.</footer>
+</body>
+</html>
