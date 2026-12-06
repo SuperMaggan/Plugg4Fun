@@ -351,10 +351,18 @@ function attackWords(){
   ${stats.upgrades.showWordLength?'<p>🔎 Bokstavsantalet i det engelska svaret visas alltid.</p>':''}
   ${stats.upgrades.nearMiss?'<p>✍️ Små stavfel visas som NÄSTAN RÄTT och behöver rättas innan asteroiden skjuts ner.</p>':''}
   <p class="hint">Dina uppgraderingar: ${extraLives} extra liv · ${extraSeconds} extra sekunder per asteroid · ${stats.houses.length} invånare · fabriker ger +${factoryBonus()} mynt per träff · Bästa poäng: ${stats.bestAttack}</p>
-  <p><button class="btn green" id="startAttack">🚀 Starta försvar</button></p></section>`;
+  <p class="top"><span><button class="btn green" id="startAttack">🚀 Starta försvar</button> <button class="btn alt" id="toggleWords" aria-expanded="false" aria-controls="attackWordList">Visa orden</button></span></p>
+  <div id="attackWordList" hidden><h3>Glosor i läxan</h3><ul>${WORDS.map(word=>`<li><b>${esc(word.sv)}</b> — ${esc(word.en)}</li>`).join('')}</ul></div></section>`;
   app.querySelector('#back').onclick=home;
   app.querySelector('#openShop').onclick=shop;
   app.querySelector('#startAttack').onclick=start;
+  app.querySelector('#toggleWords').onclick=event=>{
+    const button=event.currentTarget;
+    const list=app.querySelector('#attackWordList');
+    list.hidden=!list.hidden;
+    button.textContent=list.hidden?'Visa orden':'Dölj orden';
+    button.setAttribute('aria-expanded',String(!list.hidden));
+  };
 
   function start(){
     const state={score:0,lives:3+extraLives,round:0,deck:shuffle(WORDS),active:true,resolved:false,cycleClean:true};
